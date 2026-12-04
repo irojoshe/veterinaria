@@ -14,11 +14,12 @@ interface Props {
 }
 
 const FILTROS: { value: FiltroEstado; label: string }[] = [
-  { value: 'todas',     label: 'Todas' },
-  { value: 'pendiente', label: 'Pendiente' },
-  { value: 'confirmada',label: 'Confirmada' },
-  { value: 'atendida',  label: 'Atendida' },
-  { value: 'cancelada', label: 'Cancelada' },
+  { value: 'todas',       label: 'Todas' },
+  { value: 'pendiente',   label: 'Pendiente' },
+  { value: 'reprogramada',label: 'Reprogramada' },
+  { value: 'confirmada',  label: 'Confirmada' },
+  { value: 'atendida',    label: 'Atendida' },
+  { value: 'cancelada',   label: 'Cancelada' },
 ]
 
 export default function FiltroCitas({

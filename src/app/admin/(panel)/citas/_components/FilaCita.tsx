@@ -2,11 +2,12 @@ import Badge from '@/components/ui/Badge'
 import { formatCitaDate, formatCitaTime, getCitaReference } from '@/lib/types'
 import type { Cita, EstadoCita } from '@/lib/types'
 
-const ESTADO_VARIANT: Record<EstadoCita, 'pending'|'confirmed'|'attended'|'cancelled'> = {
-  pendiente:  'pending',
-  confirmada: 'confirmed',
-  atendida:   'attended',
-  cancelada:  'cancelled',
+const ESTADO_VARIANT: Record<EstadoCita, 'pending'|'confirmed'|'attended'|'cancelled'|'neutral'> = {
+  pendiente:    'pending',
+  reprogramada: 'neutral',
+  confirmada:   'confirmed',
+  atendida:     'attended',
+  cancelada:    'cancelled',
 }
 
 interface FilaCitaProps {

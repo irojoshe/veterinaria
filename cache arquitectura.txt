@@ -1,0 +1,324 @@
+cache arquitectura
+
+# **Algoritmo de integración de caché en el proyecto veterinario**
+
+Mi recomendación es implementar la arquitectura **sobre lo que ya existe, mediante modificaciones progresivas**, sin reconstruir servicios, clientes de Supabase ni componentes.
+
+El objetivo es que, al terminar, tengas un sistema integrado en el que las lecturas públicas utilicen caché, las lecturas administrativas sean directas y las modificaciones actualicen correctamente la información pública.
+
+Lo organizaría en **8 fases**, con una regla fundamental: no pasar a la siguiente fase hasta verificar la anterior.
+
+## **Fase 1. Auditoría del proyecto (no modificar código todavía)**
+
+Primero se revisan los archivos existentes:
+
+| Archivo                          | Qué comprobar                                   |
+| -------------------------------- | ----------------------------------------------- |
+| `package.json`                   | Versiones de Next, React y Supabase             |
+| `src/lib/supabase/server.ts`     | Existencia y funcionamiento de los dos clientes |
+| `src/lib/services/mascotas.ts`   | Lecturas públicas y administrativas             |
+| `src/lib/services/servicios.ts`  | Lecturas públicas y administrativas             |
+| `src/lib/services/negocio.ts`    | Lectura de información del negocio              |
+| `src/lib/services/citas.ts`      | Consultas directas                              |
+| `src/app/admin/mascotas/`        | Acciones actuales y mocks                       |
+| `src/app/admin/servicios/`       | Acciones actuales y mocks                       |
+| `src/app/(public)/`              | Páginas que consumen información cacheada       |
+| `docs/patterns/data-fetching.md` | Reglas de acceso a datos existentes             |
+
+**Resultado esperado:** un inventario de qué funciona, qué está cacheado, qué es mock y qué necesita modificación.
+
+No se crean archivos ni se cambia código en esta fase.
+
+## **Fase 2. Verificar los dos clientes Supabase**
+
+Antes de tocar los servicios, comprobar que `src/lib/supabase/server.ts` cumple estas condiciones:
+
+**Cliente público**
+
+- No ejecuta `cookies()`.
+- No depende de la sesión del administrador.
+- Utiliza las credenciales públicas de Supabase.
+- No tiene permisos para saltarse RLS.
+- Se utiliza exclusivamente para lecturas públicas.
+
+**Cliente privado**
+
+- Ejecuta `await cookies()`.
+- Conserva la sesión autenticada.
+- Se utiliza en administración y operaciones privadas.
+- Respeta las políticas RLS.
+
+No se deben crear dos clientes nuevos si estos ya existen y funcionan.
+
+## **Fase 3. Integrar las lecturas públicas cacheadas**
+
+Trabajar entidad por entidad, sin cambiar las firmas públicas de las funciones si no es necesario.
+
+Orden:
+
+1. `getServiciosPublicos()`.
+2. `getServicioBySlug(slug)`.
+3. `getMascotasPublicas()`.
+4. `getNegocio()`.
+
+Para cada función:
+
+- Confirmar que utiliza el cliente sin cookies.
+- Envolver la consulta con `unstable_cache`.
+- Asignar la etiqueta correspondiente.
+- Configurar el tiempo de revalidación.
+- Seleccionar únicamente las columnas necesarias.
+- Mantener filtros de publicación y visibilidad.
+- Mantener el tipo de retorno existente.
+- Evitar consultas duplicadas.
+
+**Regla especial para&#x20;**`getServicioBySlug(slug)`**:** el slug debe formar parte de la clave de caché. No se puede compartir una misma entrada entre todos los servicios.
+
+## **Fase 4. Mantener las lecturas administrativas sin caché**
+
+Ahora se revisan las funciones privadas:
+
+- `getServicios()`.
+- `getMascotas()`.
+- Consultas de citas.
+- Consultas del dashboard.
+- `getSession()`.
+
+El algoritmo es:
+
+```
+Página administrativa
+    ↓
+Comprobar sesión y autorización
+    ↓
+Servicio administrativo
+    ↓
+Cliente Supabase con cookies
+    ↓
+Consulta directa
+    ↓
+Resultado actualizado
+```
+
+Aquí no se utiliza `unstable_cache`.
+
+Para mascotas, además:
+
+1. Sustituir el mock por la consulta real.
+2. Unificar el tipo `Mascota` con el esquema real de Supabase.
+3. Resolver la diferencia `publica` / `publicado`.
+4. Incorporar paginación con `.range()`.
+5. Aplicar filtros desde Supabase.
+6. Mantener las mascotas vendidas visibles en administración, aunque no aparezcan en el catálogo público.
+
+Para comenzar, utilizaría ocho registros por página.
+
+## **Fase 5. Implementar el CRUD real**
+
+Esta fase es necesaria antes de probar la invalidación definitiva.
+
+Orden de implementación:
+
+| Orden | Operación          |
+| ----- | ------------------ |
+| 1     | `upsertServicio()` |
+| 2     | `deleteServicio()` |
+| 3     | `upsertMascota()`  |
+| 4     | `deleteMascota()`  |
+
+Cada Server Action debe seguir este algoritmo:
+
+```
+Recibir datos
+    ↓
+Validar con Zod
+    ↓
+Comprobar sesión
+    ↓
+Comprobar rol de administrador
+    ↓
+Ejecutar operación en Supabase
+    ↓
+¿Operación exitosa?
+    ├── NO → Devolver error
+    └── SÍ → Invalidar caché y rutas afectadas
+                 ↓
+              Devolver éxito
+```
+
+No se debe confiar únicamente en `proxy.ts` o en el layout para proteger las acciones. Cada Server Action debe comprobar los permisos antes de modificar datos.
+
+## **Fase 6. Integrar correctamente la invalidación**
+
+Aquí haría un pequeño ajuste a la propuesta anterior para evitar un problema de consistencia.
+
+**No utilizaría solamente&#x20;**`revalidatePath()`**&#x20;para invalidar los datos compartidos.**
+
+¿Por qué? Porque `getServiciosPublicos()` puede utilizarse en `/servicios`, en `/` y en otras páginas. `revalidatePath('/servicios')` invalida esa ruta, pero no garantiza que se invalide la entrada compartida que utiliza otra página. La documentación de Next.js diferencia expresamente la invalidación por rutas de la invalidación por etiquetas.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://nextjs.org\&sz=32)
+
+Next.js+1
+
+
+
+Mi solución será combinar ambas funciones, pero cada una tendrá una responsabilidad.
+
+### **A. En Server Actions:&#x20;**`updateTag()`
+
+Para una modificación administrativa que debe reflejarse inmediatamente:
+
+```
+'use server';
+
+import { updateTag, revalidatePath } from 'next/cache';
+
+export async function actualizarServicio(datos: ServicioInput) {
+  // Validar datos.
+  // Comprobar administrador.
+  // Actualizar Supabase.
+
+  // Solo después del éxito:
+  updateTag('servicios-publicos');
+
+  revalidatePath('/admin/servicios');
+  revalidatePath('/servicios');
+
+  return { success: true };
+}
+```
+
+`updateTag()` invalida todas las entradas asociadas a esa etiqueta y está diseñado para que una modificación sea visible inmediatamente. Solo se puede utilizar en Server Actions.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://nextjs.org\&sz=32)
+
+Next.js+1
+
+
+
+### **B. Qué invalidar según la entidad**
+
+| Acción                         | Etiqueta             | Rutas adicionales                     |
+| ------------------------------ | -------------------- | ------------------------------------- |
+| Crear/editar/eliminar servicio | `servicios-publicos` | `/admin/servicios`, `/servicios`, `/` |
+| Cambiar estado de servicio     | `servicios-publicos` | `/admin/servicios`, `/servicios`, `/` |
+| Crear/editar/eliminar mascota  | `mascotas-publicas`  | `/admin/mascotas`, `/mascotas`, `/`   |
+| Cambiar estado de mascota      | `mascotas-publicas`  | `/admin/mascotas`, `/mascotas`, `/`   |
+| Editar información del negocio | `negocio-publico`    | `/`, `/contacto`                      |
+
+Las rutas adicionales se incluyen solo si existen y muestran esos datos.
+
+Para el detalle de servicios, la etiqueta compartida invalida también las lecturas por slug. No hace falta invalidar manualmente cada slug.
+
+### **C. En Route Handlers:&#x20;**`revalidateTag()`
+
+Si en el futuro una integración externa modifica datos, se utiliza:
+
+```
+import { revalidateTag } from 'next/cache';
+
+revalidateTag('servicios-publicos', 'max');
+```
+
+Esto permite una actualización en segundo plano, mostrando temporalmente los datos anteriores mientras se actualizan. Es distinto de `updateTag()`.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://nextjs.org\&sz=32)
+
+Next.js
+
+
+
+**Regla definitiva:**
+
+- Server Actions administrativas: `updateTag()` y `revalidatePath()` cuando corresponda.
+- Route Handlers externos: `revalidateTag(tag, 'max')`.
+- No llamar a las tres funciones indiscriminadamente.
+- No invalidar nada cuando Supabase devuelve un error.
+
+## **Fase 7. Comprobar la integración**
+
+No basta con que TypeScript compile. Hay que verificar el comportamiento real.
+
+| Prueba                              | Resultado esperado                                  |
+| ----------------------------------- | --------------------------------------------------- |
+| Abrir catálogo por primera vez      | Consulta Supabase                                   |
+| Abrirlo nuevamente con caché válida | Reutiliza caché                                     |
+| Crear mascota desde administración  | Aparece en el catálogo si es publicable             |
+| Ocultar mascota                     | Desaparece del catálogo                             |
+| Marcar mascota como vendida         | Desaparece del público, permanece en administración |
+| Modificar un servicio               | Se actualiza catálogo y detalle                     |
+| Modificar información del negocio   | Se actualizan las páginas que la utilizan           |
+| Fallar una escritura                | No se invalida la caché                             |
+| Cambiar página administrativa       | Consulta el intervalo correspondiente               |
+| Abrir citas pendientes              | Datos directos, sin caché                           |
+
+También comprobar:
+
+- Que una búsqueda no conserva una página incorrecta.
+- Que una edición no duplica registros.
+- Que los errores no se convierten silenciosamente en resultados vacíos cacheados.
+- Que las políticas RLS siguen funcionando.
+- Que las rutas dinámicas de servicios funcionan correctamente.
+
+Ejecutar finalmente:
+
+```
+npx tsc --noEmit
+npm run build
+```
+
+## **Fase 8. Actualizar la documentación**
+
+Al terminar, actualizar los archivos existentes:
+
+| Archivo                          | Actualización                                         |
+| -------------------------------- | ----------------------------------------------------- |
+| `docs/patterns/data-fetching.md` | Clientes, caché, etiquetas, invalidación y paginación |
+| `docs/estado-proyecto.md`        | Qué quedó implementado y qué sigue pendiente          |
+| `odd/tasks/`                     | Marcar las tareas terminadas y registrar las pruebas  |
+
+No crear documentación duplicada si ya existe una sección que cumple esa función.
+
+## **10. Resumen del algoritmo completo**
+
+## **Plan de integración**
+
+1. Auditar archivos y dependencias existentes.
+2. Verificar los dos clientes Supabase.
+3. Integrar `unstable_cache` en las cuatro lecturas públicas.
+4. Mantener las consultas administrativas directas y añadir paginación.
+5. Sustituir los mocks de escritura por CRUD real.
+6. Integrar `updateTag()` y `revalidatePath()` en las acciones exitosas.
+7. Realizar pruebas de caché, consistencia, permisos y paginación.
+8. Actualizar documentación y estado del proyecto.
+
+Sin infraestructura adicional
+
+Se conserva Next.js, Supabase, los servicios existentes y la estructura actual.
+
+## **11. Reglas que debe respetar quien implemente**
+
+1. No reconstruir el proyecto.
+2. No reemplazar componentes visuales ni modificar el diseño Figma.
+3. No cambiar rutas existentes sin necesidad.
+4. No crear nuevos clientes Supabase si ya existen.
+5. No duplicar funciones de lectura.
+6. No introducir `use cache`, Redis ni proveedores adicionales.
+7. No cachear sesiones, citas ni datos administrativos.
+8. No utilizar `SELECT *`.
+9. No modificar el esquema de la base de datos salvo que se detecte una incompatibilidad real que deba corregirse.
+10. No convertir mocks en supuestas operaciones exitosas: sustituirlos por escrituras reales.
+11. Mantener TypeScript estricto y Zod.
+12. Si una fase falla, corregirla antes de continuar.
+13. Informar qué archivos se modificaron y por qué.
+14. No afirmar que algo está implementado si solamente se ha preparado el código.
+
+**Una última comprobación previa:** tu descripción indica Next.js 16.4.5 con React 18. Antes de comenzar, hay que verificar las versiones instaladas y su compatibilidad. No actualizar dependencias automáticamente durante la implementación de caché.
+
+## **Mi recomendación: utilizar este algoritmo como plan de ejecución**
+
+No le pediría al agente que implemente las ocho fases en una sola operación. Le pediría que ejecutara una fase, verificara los resultados y continuara con la siguiente.
+
+Así evitamos que una modificación de caché termine afectando autenticación, tipos, rutas o componentes que ya funcionan.
+
+Puedes utilizar este plan directamente como guía de implementación. Las referencias técnicas principales son la documentación oficial de [unstable_cache](https://nextjs.org/docs/app/api-reference/functions/unstable_cache?utm_source=chatgpt.com), [updateTag](https://nextjs.org/docs/app/api-reference/functions/updateTag?utm_source=chatgpt.com) y [revalidatePath](https://nextjs.org/docs/app/api-reference/functions/revalidatePath?utm_source=chatgpt.com).

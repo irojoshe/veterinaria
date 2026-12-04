@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr'
+import { createClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 
 /**
@@ -67,4 +68,23 @@ export function createSupabasePublicServerClient() {
       },
     }
   )
+}
+
+/**
+ * Cliente de Supabase privilegiado, exclusivo del servidor.
+ *
+ * Solo para operaciones que el rol `anon` no puede ejecutar, como la RPC
+ * pública `crear_cita_publica` (permission denied for function para anon).
+ * Nunca importarlo desde un componente cliente.
+ */
+export function createSupabaseAdminClient() {
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+
+  if (!serviceRoleKey) {
+    throw new Error('SUPABASE_SERVICE_ROLE_KEY no está configurada en el servidor.')
+  }
+
+  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  })
 }

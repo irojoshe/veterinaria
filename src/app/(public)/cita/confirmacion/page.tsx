@@ -18,8 +18,8 @@ export default async function ConfirmacionPage({ searchParams }: Props) {
 
   const PASOS = [
     {
-      titulo: '01 · Recibe una copia',
-      texto:  'Te enviamos un email de recepción. No confirma la cita.',
+      titulo: '01 · Registramos tu solicitud',
+      texto:  'Tu solicitud queda guardada en la agenda de la clínica. No confirma la cita.',
     },
     {
       titulo: '02 · Revisamos tu preferencia',
@@ -102,7 +102,8 @@ export default async function ConfirmacionPage({ searchParams }: Props) {
       </div>
 
       <p className="text-12 text-text-muted text-center">
-        Referencia y email ilustrativos. No se ha enviado una solicitud real.
+        Tu solicitud está registrada con la referencia anterior. Todavía no es
+        una cita confirmada.
       </p>
     </div>
   )

@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState, useEffect } from 'react'
+import { useActionState, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -22,6 +22,11 @@ export default function CitaForm({ servicios }: Props) {
     crearCita,
     null
   )
+
+  // Capa 3 — idempotencia: la clave se genera una sola vez por formulario y se
+  // reutiliza en cada reintento, para que la Server Action no duplique la
+  // misma operación.
+  const [submissionKey] = useState(() => generarUuid())
 
   // Preselección desde la URL (?servicio=slug). Se lee en el cliente para que
   // la página siga siendo estática.
@@ -61,6 +66,7 @@ export default function CitaForm({ servicios }: Props) {
     Object.entries(data).forEach(([k, v]) => {
       if (v !== undefined && v !== null) fd.set(k, String(v))
     })
+    fd.set('submission_key', submissionKey)
     formAction(fd)
   }
 
@@ -104,4 +110,17 @@ export default function CitaForm({ servicios }: Props) {
       </div>
     </form>
   )
+}
+
+/** UUID v4 para identificar de forma estable una misma operación de envío. */
+function generarUuid(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
+  }
+
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
+    const aleatorio = (Math.random() * 16) | 0
+    const valor = char === 'x' ? aleatorio : (aleatorio & 0x3) | 0x8
+    return valor.toString(16)
+  })
 }

@@ -8,6 +8,7 @@ import type { Cita, Cliente, EstadoCita } from '@/lib/types'
 
 const ESTADO_VARIANT: Record<EstadoCita, BadgeVariant> = {
   pendiente: 'pending',
+  reprogramada: 'neutral',
   confirmada: 'confirmed',
   atendida: 'attended',
   cancelada: 'cancelled',
