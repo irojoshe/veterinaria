@@ -4,6 +4,8 @@ import Image from 'next/image'
 import { getSession } from '@/lib/auth/session'
 import LoginForm from './_components/LoginForm'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Acceso · Admin · Huella Vet',
   robots: { index: false, follow: false },
