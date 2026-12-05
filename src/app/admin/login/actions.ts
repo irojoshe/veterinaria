@@ -70,3 +70,20 @@ export async function loginAdmin(
 
   return { success: false, error: 'Credenciales inválidas.' }
 }
+
+/**
+ * Server Action para cerrar sesión desde el panel de administración.
+ * Cierra la sesión en Supabase y redirige al login.
+ * redirect() lanza NEXT_REDIRECT, por eso va fuera del try/catch.
+ */
+export async function logoutAdmin(): Promise<void> {
+  const supabase = await createSupabaseServerClient()
+
+  try {
+    await supabase.auth.signOut()
+  } catch (error) {
+    console.error('[Admin] Error cerrando sesión:', error)
+  }
+
+  redirect('/admin/login')
+}

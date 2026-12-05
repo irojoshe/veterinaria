@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import NavItem from './NavItem'
 import { NAV_ITEMS } from './navItems'
 import { IconPaw } from './AdminIcons'
+import { logoutAdmin } from '@/app/admin/login/actions'
 
 export default function AdminSidebar() {
   const pathname = usePathname()
@@ -76,6 +77,8 @@ export function AdminSidebarFooter({ onNavigate }: { onNavigate?: () => void }) 
         ↗ Ver sitio público
       </Link>
       <button
+        type="button"
+        onClick={() => { void logoutAdmin() }}
         className="text-13 text-left text-border-muted hover:text-background-surface
                    transition-colors px-3 focus-visible:outline-none
                    focus-visible:ring-1 focus-visible:ring-background-surface rounded-sm"
