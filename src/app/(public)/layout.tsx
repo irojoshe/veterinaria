@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import PageTransition from '@/components/layout/PageTransition'
 
 export const metadata: Metadata = {
   title: {
@@ -20,7 +21,7 @@ export default function PublicLayout({
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
       <main id="main-content" className="flex-1 flex flex-col">
-        {children}
+        <PageTransition>{children}</PageTransition>
       </main>
       <Footer />
     </div>

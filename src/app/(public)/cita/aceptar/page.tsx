@@ -95,7 +95,7 @@ export default async function AceptarPropuestaPage({ searchParams }: Props) {
       </Card>
 
       {ocupado ? (
-        <Card className="bg-warning border-none flex gap-3">
+        <Card className="bg-bg-warning border-none flex gap-3">
           <span className="text-18 shrink-0" aria-hidden="true">⚠</span>
           <div className="flex flex-col gap-1">
             <p className="text-14 font-semibold text-text-main">Ese horario ya no está libre</p>
