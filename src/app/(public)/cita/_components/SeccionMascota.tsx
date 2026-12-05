@@ -37,7 +37,7 @@ export default function SeccionMascota({ register, errors }: Props) {
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <SelectField
           label="Sexo"
           options={SEXOS}

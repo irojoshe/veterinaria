@@ -41,7 +41,7 @@ export default function SeccionPreferencias({ register, errors, servicios }: Pro
       </div>
 
       {/* Fecha y hora */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input
           label="Fecha preferida *"
           type="date"

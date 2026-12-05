@@ -15,3 +15,5 @@ export type { ModalProps } from './Modal'
 
 export { default as CtaCita } from './CtaCita'
 export type { CtaCitaProps } from './CtaCita'
+
+export { default as PaginationControls } from './Pagination'

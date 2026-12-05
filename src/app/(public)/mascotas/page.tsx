@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { getMascotasPublicas } from '@/lib/services/mascotas'
 import { getNegocio } from '@/lib/services/negocio'
-import type { MascotaPublica } from '@/lib/types'
-import MascotaCard from './_components/MascotaCard'
+import ListaMascotas from './_components/ListaMascotas'
 
 export const metadata: Metadata = {
   title: 'Nuestras mascotas',
@@ -44,13 +42,7 @@ export default async function MascotasPage() {
           </p>
         </div>
       ) : (
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {mascotas.map((mascota) => (
-            <li key={mascota.id}>
-              <MascotaCard mascota={mascota} whatsapp={negocio.whatsapp} />
-            </li>
-          ))}
-        </ul>
+        <ListaMascotas mascotas={mascotas} whatsapp={negocio.whatsapp} />
       )}
     </div>
   )

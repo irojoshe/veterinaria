@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils/cn'
@@ -18,15 +18,45 @@ const NAV_LINKS = [
 export default function Navbar() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [navOculta, setNavOculta] = useState(false)
+  const ultimoYRef = useRef(0)
 
-  useEffect(() => { setMenuOpen(false) }, [pathname])
+  // Al navegar: cierra menú y vuelve a mostrar la barra.
+  useEffect(() => {
+    setMenuOpen(false)
+    setNavOculta(false)
+    ultimoYRef.current = 0
+  }, [pathname])
+
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
   }, [menuOpen])
 
+  // Oculta al bajar, muestra al subir. Siempre visible cerca del top
+  // o con el menú móvil abierto. Pasivo: no bloquea el scroll.
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY
+      if (menuOpen || y < 80) {
+        setNavOculta(false)
+      } else {
+        setNavOculta(y > ultimoYRef.current)
+      }
+      ultimoYRef.current = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [menuOpen])
+
   return (
-    <header className="w-full sticky top-0 z-40 bg-background">
+    <header
+      className={cn(
+        'w-full sticky top-0 z-40 bg-background',
+        'motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out',
+        navOculta && '-translate-y-full'
+      )}
+    >
       <div className="w-full h-banner bg-accent-green-light flex items-center justify-center px-page-px">
         <span className="hidden md:inline text-11 font-normal text-primary text-center">
           Un espacio para cuidar de quienes te acompañan · Clínica y datos de ejemplo
