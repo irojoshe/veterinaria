@@ -12,13 +12,20 @@ const COLS = ['Fecha / hora', 'Propietario / mascota', 'Servicio', 'Estado', 'Re
 interface Props { citas: Cita[] }
 
 export default function TablaCitas({ citas }: Props) {
-  const [filtro,       setFiltro]       = useState<FiltroEstado>('todas')
-  const [busqueda,     setBusqueda]     = useState('')
-  const [seleccionada, setSeleccionada] = useState<Cita | null>(null)
+  const [filtro,   setFiltro]   = useState<FiltroEstado>('todas')
+  const [busqueda, setBusqueda] = useState('')
+  /** Solo el id: el estado real siempre se deriva de la lista más reciente. */
+  const [seleccionadaId, setSeleccionadaId] = useState<string | null>(null)
+
+  const seleccionada = useMemo(
+    () => citas.find((c) => c.id === seleccionadaId) ?? null,
+    [citas, seleccionadaId]
+  )
 
   const totales = useMemo(() => {
     const base: Record<FiltroEstado, number> = {
-      todas: citas.length, pendiente: 0, confirmada: 0, atendida: 0, cancelada: 0,
+      todas: citas.length, pendiente: 0, reprogramada: 0,
+      confirmada: 0, atendida: 0, cancelada: 0,
     }
     citas.forEach((c) => { base[c.estado as EstadoCita]++ })
     return base
@@ -67,7 +74,7 @@ export default function TablaCitas({ citas }: Props) {
                   key={cita.id}
                   cita={cita}
                   ultimo={i === citasFiltradas.length - 1}
-                  onClick={() => setSeleccionada(cita)}
+                  onClick={() => setSeleccionadaId(cita.id)}
                 />
               ))}
             </div>
@@ -77,7 +84,7 @@ export default function TablaCitas({ citas }: Props) {
 
       <DetalleCitaModal
         cita={seleccionada}
-        onClose={() => setSeleccionada(null)}
+        onClose={() => setSeleccionadaId(null)}
       />
     </>
   )

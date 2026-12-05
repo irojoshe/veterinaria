@@ -66,7 +66,8 @@ export interface Negocio {
   imagekit_file_id: string | null
 }
 
-export type EstadoCita = 'pendiente' | 'confirmada' | 'atendida' | 'cancelada'
+export type EstadoCita =
+  | 'pendiente' | 'reprogramada' | 'confirmada' | 'atendida' | 'cancelada'
 
 export interface Cita {
   id: string
@@ -77,6 +78,8 @@ export interface Cita {
   servicios?: { nombre: string }
   fecha: string
   hora: string
+  fecha_propuesta: string | null
+  hora_propuesta: string | null
   motivo: string
   estado: EstadoCita
   created_at: string

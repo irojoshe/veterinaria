@@ -1,26 +1,47 @@
 'use server'
 
 import { redirect } from 'next/navigation'
-import { citaSchema } from '@/lib/validations/cita'
+import { TOKEN_ACEPTACION_REGEX } from '@/lib/auth/aceptacion-token'
+import { aceptarReprogramacion } from '@/lib/services/citas-aceptacion-confirmar'
+import { crearSolicitudCita } from '@/lib/services/citas-solicitud'
+import { getCitaReference } from '@/lib/types'
+import { citaSchema, UUID_CITA_REGEX } from '@/lib/validations/cita'
 
 export interface ActionResult {
-  success: false
-  error: string
+  success: boolean
+  error?: string
+}
+
+const MENSAJE_PENDIENTE =
+  'Ya hay una solicitud pendiente con este correo. Cuando la clínica la ' +
+  'revisa, recibirás una respuesta: no hace falta enviarla otra vez.'
+
+const MENSAJE_CLAVE =
+  'No se pudo preparar la solicitud. Recarga la página e inténtalo de nuevo.'
+
+function normalizarEmail(valor: unknown): string {
+  return String(valor ?? '').trim().toLowerCase()
 }
 
 export async function crearCita(
   _prev: ActionResult | null,
   formData: FormData
 ): Promise<ActionResult> {
-  // Bloquea bots: el honeypot debe estar vacío
+  // Capa 2 — honeypot: respuesta genérica, sin consultar ni insertar en Supabase.
   if (formData.get('_hp')) {
-    return { success: false, error: 'Solicitud rechazada.' }
+    return { success: true }
+  }
+
+  // Capa 3 — clave estable de la operación; un reintento reutiliza la misma.
+  const submissionKey = String(formData.get('submission_key') ?? '').trim()
+  if (!UUID_CITA_REGEX.test(submissionKey)) {
+    return { success: false, error: MENSAJE_CLAVE }
   }
 
   const raw = {
     nombre:            formData.get('nombre'),
     telefono:          formData.get('telefono'),
-    email:             formData.get('email'),
+    email:             normalizarEmail(formData.get('email')),
     mascota_nombre:    formData.get('mascota_nombre'),
     especie:           formData.get('especie'),
     raza:              formData.get('raza') ?? '',
@@ -42,11 +63,71 @@ export async function crearCita(
     return { success: false, error: first }
   }
 
-  // TODO: persistir en Supabase
-  // const ref = await insertCita(parsed.data)
+  const datos = parsed.data
 
-  // Genera referencia de ejemplo
-  const ref = `HV-${new Date().getFullYear()}-${Math.floor(Math.random() * 9000 + 1000)}`
+  const resultado = await crearSolicitudCita({
+    submissionKey,
+    servicioSlug: datos.servicio,
+    propietarioNombre: datos.nombre.trim(),
+    propietarioTelefono: datos.telefono.trim(),
+    propietarioEmail: datos.email,
+    mascotaNombre: datos.mascota_nombre.trim(),
+    mascotaEspecie: datos.especie.trim(),
+    fecha: datos.fecha_preferida,
+    hora: datos.hora_preferida,
+    motivo: datos.motivo.trim(),
+  })
 
-  redirect(`/cita/confirmacion?ref=${ref}&nombre=${encodeURIComponent(parsed.data.nombre)}`)
+  if (resultado.status === 'pendiente') {
+    return { success: false, error: MENSAJE_PENDIENTE }
+  }
+
+  if (resultado.status === 'error') {
+    return { success: false, error: resultado.message }
+  }
+
+  const ref = getCitaReference(resultado.citaId)
+  const nombre = encodeURIComponent(datos.nombre)
+
+  redirect(`/cita/confirmacion?ref=${encodeURIComponent(ref)}&nombre=${nombre}`)
+}
+
+/**
+ * Fase 4 — aceptación de la propuesta de reprogramación.
+ * El GET de la página nunca modifica la cita; esta única acción lo hace,
+ * tras validar el token contra la propuesta vigente y delegar el resto
+ * a la RPC `aceptar_reprogramacion`. Post/Redirect/Get: el resultado se
+ * muestra en una petición de lectura con un código fijo, sin mensajes
+ * arbitrarios en la URL.
+ *
+ * Fase 6 — el redirect de éxito vuelve a transportar UUID, token y la
+ * propuesta firmada (`fp`/`hp`), porque la pantalla de resultado debe
+ * revalidar el HMAC ANTES de leer la cita y exigir estado `confirmada`.
+ * Sin esos parámetros no hay ninguna lectura ni ningún éxito: el UUID por
+ * sí solo no es un mecanismo de autorización.
+ */
+export async function aceptarPropuesta(formData: FormData): Promise<void> {
+  const id = String(formData.get('id') ?? '').trim()
+  const token = String(formData.get('t') ?? '').trim()
+
+  if (!UUID_CITA_REGEX.test(id) || !TOKEN_ACEPTACION_REGEX.test(token.toLowerCase())) {
+    redirect('/cita/aceptar?r=invalido')
+  }
+
+  const { codigo, fecha, hora } = await aceptarReprogramacion(id, token)
+
+  if (codigo === 'ok') {
+    if (!fecha || !hora) redirect('/cita/aceptar?r=error')
+
+    const consulta = new URLSearchParams({
+      r: 'ok',
+      id,
+      t: token.toLowerCase(),
+      fp: fecha,
+      hp: hora,
+    })
+    redirect(`/cita/aceptar?${consulta.toString()}`)
+  }
+
+  redirect(`/cita/aceptar?r=${encodeURIComponent(codigo)}`)
 }

@@ -34,7 +34,7 @@ const EMPTY_DASHBOARD: ResumenDashboard = {
   mascotas_publicas: 0,
   clientes_total: 0,
   pendientes_revision: 0,
-  distribucion: { pendiente: 0, confirmada: 0, atendida: 0, cancelada: 0 },
+  distribucion: { pendiente: 0, reprogramada: 0, confirmada: 0, atendida: 0, cancelada: 0 },
 }
 
 export async function getResumenEstadisticas(): Promise<ResumenDashboard> {
@@ -88,7 +88,7 @@ export async function getResumenEstadisticas(): Promise<ResumenDashboard> {
         today: 0,
         todayPending: 0,
         todayConfirmed: 0,
-        distribution: { pendiente: 0, confirmada: 0, atendida: 0, cancelada: 0 },
+        distribution: { pendiente: 0, reprogramada: 0, confirmada: 0, atendida: 0, cancelada: 0 },
       },
     )
 

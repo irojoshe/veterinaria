@@ -1,0 +1,823 @@
+diff --git a/public/images/hero-clinica.jpg b/public/images/hero-clinica.jpg
+new file mode 100644
+index 0000000000000000000000000000000000000000..b39f22af1cb897847b411fa0683f5ba0819ab1cc
+GIT binary patch
+literal 34090
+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
+U4BRqs%fKxI|Nk(6bUpR|06z3?00000
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/app/(public)/_components/ContactoSection.tsx b/src/app/(public)/_components/ContactoSection.tsx
+index e6d9744..ceecf61 100644
+--- a/src/app/(public)/_components/ContactoSection.tsx
++++ b/src/app/(public)/_components/ContactoSection.tsx
+@@ -8,7 +8,7 @@ export default function ContactoSection({ negocio }: { negocio: Negocio }) {
+       className="w-full bg-brand-light py-page-h-xxl md:py-page-h-xl"
+       aria-label="Contacto y horarios"
+     >
+-      <div className="max-w-6xl mx-auto w-full px-page-px md:px-page-px-md lg:px-page-px-lg flex flex-col md:flex-row gap-huge-2 lg:gap-36">
++      <div className="max-w-6xl mx-auto w-full px-page-px md:px-page-px-md lg:px-page-px-lg flex flex-col md:flex-row gap-9 lg:gap-36">
+         {/* Datos */}
+         <div className="flex flex-col gap-gap-lg flex-1">
+           <div className="flex flex-col gap-gap-md">
+diff --git a/src/app/(public)/_components/HeroSection.tsx b/src/app/(public)/_components/HeroSection.tsx
+index a73818c..507afac 100644
+--- a/src/app/(public)/_components/HeroSection.tsx
++++ b/src/app/(public)/_components/HeroSection.tsx
+@@ -5,51 +5,52 @@ import type { Negocio } from '@/lib/types'
+ 
+ export default function HeroSection({ negocio }: { negocio: Negocio }) {
+   return (
+-    <section className="max-w-6xl mx-auto w-full px-page-px md:px-page-px-md lg:px-page-px-lg py-page-h md:py-page-h-lg
+-                        flex flex-col md:flex-row items-center gap-gap-lg">
++    <section
++      className="mx-auto w-full max-w-content px-page-px md:px-page-px-md lg:px-page-px-lg
++                 py-page-h md:pt-12 md:pb-page-h-lg
++                 flex flex-col md:flex-row items-center gap-10 lg:gap-16"
++    >
+       {/* Texto */}
+-      <div className="flex flex-col gap-gap-lg flex-1">
++      <div className="flex flex-1 flex-col gap-7 min-w-0">
+         <div className="flex flex-col gap-gap-md">
+-          <span className="text-tiny font-bold tracking-wide uppercase text-brand-primary">
++          <span className="text-eyebrow uppercase text-brand-primary">
+             Cerca de ti, cerca de ellos
+           </span>
+-          <h1 className="text-h1 md:text-h1 font-semibold text-text-primary leading-tight">
++          <h1 className="text-h1 text-text-heading">
+             Su bienestar.<br />Nuestra forma<br />de cuidar.
+           </h1>
+-          <p className="text-body text-text-secondary leading-relaxed max-w-md">
+-            {negocio.descripcion}
+-          </p>
++          <p className="text-lead text-text-muted">{negocio.descripcion}</p>
+         </div>
+ 
+-        <div className="flex items-center gap-gap-md flex-wrap">
++        <div className="flex flex-wrap items-start gap-4">
+           <Button asChild size="lg">
+-            <Link href="/cita">Solicitar cita</Link>
++            <Link href="/cita">Solicitar una cita</Link>
+           </Button>
+           <Button asChild variant="secondary" size="lg">
+             <Link href="/servicios">Conoce la clínica</Link>
+           </Button>
+         </div>
+ 
+-        <p className="text-tiny text-text-muted">
++        <p className="text-13 text-text-muted">
+           Sin registro · Te contactamos para confirmar tu cita
+         </p>
+       </div>
+ 
+-      {/* Fotografía */}
+-      <div className="flex flex-col gap-gap-md w-full md:w-hero-md shrink-0">
+-      <div className="relative w-full h-card-image-sm md:h-card-image-xl rounded-hero overflow-hidden">
++      {/* Fotografía: el padre define la altura para que `fill` no colapse a 0 */}
++      <div className="flex w-full shrink-0 flex-col gap-gap-md md:w-hero-md">
++        <div className="relative h-hero-photo-sm w-full overflow-hidden rounded-pill md:h-card-image-xl md:rounded-hero">
+           <Image
+             src="/images/hero-clinica.jpg"
+             alt="Veterinaria atendiendo a una mascota en Huella Vet"
+             fill
+-            className="object-cover"
+             priority
++            className="object-cover"
+             sizes="(max-width: 768px) 100vw, 620px"
+           />
+         </div>
+-        <div className="flex items-center justify-between">
+-          <span className="text-tiny text-text-muted">Pequeños gestos. Grandes vínculos.</span>
+-          <span className="text-tiny text-text-muted">Huella Vet — Madrid</span>
++        <div className="flex items-center justify-between text-small">
++          <span className="text-text-muted">Pequeños gestos. Grandes vínculos.</span>
++          <span className="text-brand-primary">Huella Vet — Madrid</span>
+         </div>
+       </div>
+     </section>
+diff --git a/src/app/(public)/_components/PasosSection.tsx b/src/app/(public)/_components/PasosSection.tsx
+index a27c064..88904e5 100644
+--- a/src/app/(public)/_components/PasosSection.tsx
++++ b/src/app/(public)/_components/PasosSection.tsx
+@@ -31,7 +31,7 @@ export default function PasosSection() {
+         </h2>
+       </div>
+ 
+-      <div className="flex flex-col md:flex-row gap-huge">
++      <div className="flex flex-col md:flex-row gap-8">
+         {PASOS.map((paso) => (
+           <div key={paso.numero} className="flex flex-col gap-gap-md flex-1">
+             <span className="text-4xl font-regular text-brand-primary leading-none">
+diff --git a/src/app/(public)/_components/ValoresSection.tsx b/src/app/(public)/_components/ValoresSection.tsx
+index fa14063..f3a4127 100644
+--- a/src/app/(public)/_components/ValoresSection.tsx
++++ b/src/app/(public)/_components/ValoresSection.tsx
+@@ -24,9 +24,9 @@ export default function ValoresSection() {
+     >
+       <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-gap-md">
+         {VALORES.map((v) => (
+-          <div key={v.titulo} className="flex items-start gap-lg flex-1">
++          <div key={v.titulo} className="flex items-start gap-4 flex-1">
+             <span className="text-5xl leading-none" aria-hidden="true">{v.icon}</span>
+-            <div className="flex flex-col gap-sm">
++            <div className="flex flex-col gap-2">
+               <p className="text-lg font-semibold text-text-primary">{v.titulo}</p>
+               <p className="text-base text-text-secondary">{v.texto}</p>
+             </div>
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 8b8ef25..647cf98 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -1,7 +1,14 @@
+ import type { Metadata } from 'next'
++import { DM_Sans } from 'next/font/google'
+ import { SupabaseProvider } from '@/lib/supabase/provider'
+ import '@/styles/globals.css'
+ 
++const dmSans = DM_Sans({
++  subsets: ['latin'],
++  variable: '--font-dm-sans',
++  display: 'swap',
++})
++
+ export const metadata: Metadata = {
+   title: {
+     template: '%s · Huella Vet',
+@@ -17,7 +24,7 @@ export default function RootLayout({
+   children: React.ReactNode
+ }) {
+   return (
+-    <html lang="es">
++    <html lang="es" className={dmSans.variable}>
+       <body>
+         <SupabaseProvider>
+           {children}
+diff --git a/src/components/ui/Button/Button.tsx b/src/components/ui/Button/Button.tsx
+index bcb90b0..b280137 100644
+--- a/src/components/ui/Button/Button.tsx
++++ b/src/components/ui/Button/Button.tsx
+@@ -1,5 +1,3 @@
+-'use client'
+-
+ import { forwardRef, isValidElement, cloneElement } from 'react'
+ import { twMerge } from 'tailwind-merge'
+ import { clsx } from 'clsx'
+@@ -21,7 +19,7 @@ const variantStyles: Record<ButtonVariant, string> = {
+     'bg-brand-primary text-bg-default hover:bg-brand-secondary active:bg-brand-secondary ' +
+     'disabled:bg-border-light disabled:text-text-muted',
+   secondary:
+-    'bg-bg-default text-brand-primary border border-border-default hover:bg-bg-secondary ' +
++    'bg-bg-default text-brand-primary border border-border hover:bg-bg-secondary ' +
+     'active:bg-border-light disabled:opacity-50',
+   outline:
+     'bg-transparent text-brand-primary border border-brand-primary hover:bg-bg-secondary ' +
+@@ -34,7 +32,7 @@ const variantStyles: Record<ButtonVariant, string> = {
+ const sizeStyles: Record<ButtonSize, string> = {
+   sm: 'h-9 px-4 text-13 gap-1.5',
+   md: 'h-btn px-5 text-14 gap-2',
+-  lg: 'h-14 px-6 text-15 gap-2',
++  lg: 'h-btn px-5 text-14 gap-2.5',
+ }
+ 
+ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+@@ -78,18 +76,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+       <button
+         ref={ref}
+         disabled={isDisabled}
+-        className={twMerge(
+-          clsx(
+-            'inline-flex items-center justify-center font-semibold rounded-input',
+-            'transition-colors duration-150 cursor-pointer select-none',
+-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2',
+-            'disabled:cursor-not-allowed',
+-            variantStyles[variant],
+-            sizeStyles[size],
+-            fullWidth && 'w-full',
+-            className
+-          )
+-        )}
++        className={computedClass}
+         {...props}
+       >
+         {loading && (
+diff --git a/src/components/ui/Card/Card.tsx b/src/components/ui/Card/Card.tsx
+index 3389920..a8309c5 100644
+--- a/src/components/ui/Card/Card.tsx
++++ b/src/components/ui/Card/Card.tsx
+@@ -26,8 +26,8 @@ export default function Card({
+     <div
+       className={twMerge(
+         clsx(
+-          'bg-bg-default rounded-card shadow-card',
+-          bordered && 'border border-border-default',
++          'bg-bg-default rounded-card',
++          bordered && 'border border-border',
+           paddingStyles[padding],
+           className
+         )
+diff --git a/src/styles/globals.css b/src/styles/globals.css
+index c55c600..7d0b3f8 100644
+--- a/src/styles/globals.css
++++ b/src/styles/globals.css
+@@ -1,35 +1,123 @@
+ @import "tailwindcss";
+ 
++/*
++ * Única fuente de verdad de estilos (Tailwind v4).
++ * Valores extraídos del Figma "veterinaria" (Uh2wHWugma4DwN8GIkJNbw).
++ * NOTA: Tailwind v4 NO lee tailwind.config.ts; todo token vive aquí.
++ * El diseño es plano: bordes de 1px, sin sombras en tarjetas.
++ */
+ @theme {
+-  --font-sans: "Arial", "Helvetica Neue", sans-serif;
+-  --font-display: "Georgia", "Times New Roman", serif;
+-
+-  --color-background: #f6f4ef;
+-  --color-background-surface: #fffdf8;
+-  --color-background-warm: #ebe5da;
+-  --color-primary: #315d4e;
+-  --color-primary-dark: #24493d;
+-  --color-primary-deeper: #18372f;
+-  --color-accent-green-light: #dce8df;
+-  --color-text-main: #26332e;
+-  --color-text-heading: #18372f;
+-  --color-text-muted: #68736d;
+-  --color-border: #d9d8cf;
+-  --color-border-muted: #abb9b0;
+-  --color-border-dark: #426255;
+-  --color-status-cancelled: #a84f4f;
++  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+ 
++  /* Marca */
++  --color-brand-primary: #205c50;
++  --color-brand-secondary: #173f38;
++  --color-brand-dark: #173f38;
++  --color-brand-light: #e9f0e8;
++  --color-brand-neutral: #64736b;
++  --color-brand-active: #315a4f;       /* ítem activo del sidebar admin */
++
++  /* Alias heredados (mismo valor que la marca) */
++  --color-primary: #205c50;
++  --color-primary-dark: #173f38;
++  --color-primary-deeper: #173f38;
++
++  /* Superficies */
++  --color-background: #f7f5ef;
++  --color-background-surface: #ffffff;
++  --color-background-warm: #eee8dc;
++  --color-accent-green-light: #e9f0e8;
++  --color-bg-default: #ffffff;
++  --color-bg-secondary: #f7f5ef;
++  --color-bg-tertiary: #eee8dc;
++  --color-bg-success: #e9f0e8;
++  --color-bg-warning: #faf0da;
++  --color-bg-error: #f9ebe7;
++  --color-bg-info: #eaf1f5;
++  --color-bg-warm: #f5efe7;
++
++  /* Texto */
++  --color-text-main: #243f39;
++  --color-text-heading: #173f38;
++  --color-text-primary: #173f38;
++  --color-text-secondary: #64736b;
++  --color-text-muted: #64736b;
++  --color-text-tertiary: #a9c5b7;
++  --color-text-on-dark: #c5d4c8;
++
++  /* Bordes */
++  --color-border: #dde4dc;
++  --color-border-default: #dde4dc;
++  --color-border-light: #dde4dc;
++  --color-border-muted: #c5d4c8;
++  --color-border-dark: #a9c5b7;
++  --color-border-on-dark: #45685f;
++
++  /* Estados de cita (texto/punto y fondo de badge) */
++  --color-status-pending: #8d5d17;
++  --color-status-confirmed: #205c50;
++  --color-status-attended: #416575;
++  --color-status-cancelled: #a34539;
++  --color-status-pending-bg: #faf0da;
++  --color-status-confirmed-bg: #e9f0e8;
++  --color-status-attended-bg: #eaf1f5;
++  --color-status-cancelled-bg: #f9ebe7;
++
++  /* Radios */
++  --radius-input: 8px;      /* botones, inputs, avisos */
++  --radius-card: 14px;      /* tarjetas, fotos, emblema */
++  --radius-hero: 120px;     /* foto del hero (desktop) */
++  --radius-pill: 100px;     /* badges de estado */
++
++  /* Sombra: solo para modales flotantes */
++  --shadow-panel: 0 12px 35px rgba(24, 55, 47, 0.07);
++
++  /* Espaciado y medidas */
++  --spacing-card: 24px;
++  --spacing-section: 40px;
++  --spacing-gap-lg: 24px;
++  --spacing-gap-md: 14px;
++  --spacing-gap-sm: 8px;
++  --spacing-page-px: 24px;
++  --spacing-page-px-md: 48px;
++  --spacing-page-px-lg: 80px;
++  --spacing-page-h: 40px;
++  --spacing-page-h-lg: 64px;
++  --spacing-page-h-xl: 80px;
++  --spacing-page-h-xxl: 80px;
++  --spacing-page: 1280px;
+   --spacing-content: 1440px;
+-  --spacing-header-desktop: 84px;
+-  --spacing-banner: 34px;
++  --spacing-header-desktop: 96px;
++  --spacing-banner: 30px;
+   --spacing-btn: 48px;
+   --spacing-brand-icon: 38px;
++  --spacing-icon-sm: 20px;
++  --spacing-sidebar: 228px;
++  --spacing-admin-header: 80px;
+   --spacing-sidebar-min: 220px;
+-  --spacing-hero-md: 52%;
++  --spacing-hero-md: 620px;
+   --spacing-contact-md: 42%;
+-  --spacing-card-image-sm: 210px;
++  --spacing-panel-md: 480px;
++  --spacing-panel-lg: 640px;
++  --spacing-modal-max: 90vh;
++  --spacing-card-image-sm: 215px;
+   --spacing-card-image-xl: 540px;
+-  --spacing-hero-contact: 360px;
++  --spacing-hero-contact: 230px;
++  --spacing-hero-photo-sm: 330px;
++
++  /* Tipografía (px exactos del Figma; line-height y tracking incluidos) */
++  --text-h1: 52px;  --text-h1--line-height: 1.1;  --text-h1--letter-spacing: -2px; --text-h1--font-weight: 600;
++  --text-h2: 32px;  --text-h2--line-height: 1.1;  --text-h2--letter-spacing: -1px; --text-h2--font-weight: 600;
++  --text-h3: 24px;  --text-h3--line-height: 1.45; --text-h3--font-weight: 600;
++  --text-h4: 20px;  --text-h4--line-height: 1.45; --text-h4--font-weight: 600;
++  --text-h5: 18px;  --text-h5--line-height: 1.45; --text-h5--font-weight: 600;
++  --text-label: 14px;   --text-label--line-height: 1.45;   --text-label--font-weight: 600;
++  --text-body: 15px;    --text-body--line-height: 1.45;
++  --text-caption: 12px; --text-caption--line-height: 1.45; --text-caption--font-weight: 600;
++  --text-eyebrow: 12px; --text-eyebrow--line-height: 1.45; --text-eyebrow--letter-spacing: 1.8px; --text-eyebrow--font-weight: 700;
++  --text-lead: 18px;    --text-lead--line-height: 1.45;
++  --text-small: 12px;   --text-small--line-height: 1.45;
++  --text-tiny: 11px;    --text-tiny--line-height: 1.45;
+ 
+   --text-11: 0.6875rem;
+   --text-12: 0.75rem;
+@@ -39,6 +127,7 @@
+   --text-16: 1rem;
+   --text-17: 1.0625rem;
+   --text-18: 1.125rem;
++  --text-19: 1.1875rem;
+   --text-22: 1.375rem;
+   --text-25: 1.5625rem;
+   --text-26: 1.625rem;
+@@ -49,12 +138,7 @@
+ @layer base {
+   :root { color-scheme: light; }
+   html { scroll-behavior: smooth; }
+-  body {
+-    @apply bg-background text-text-main font-sans antialiased;
+-    letter-spacing: -0.01em;
+-  }
+-  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.035em; }
+-  *, *::before, *::after { box-sizing: border-box; }
++  body { @apply bg-background text-text-main font-sans antialiased; }
+ }
+ 
+-::selection { background: #b9d2c1; color: #18372f; }
++::selection { background: #c5d4c8; color: #173f38; }
+diff --git a/tailwind.config.ts b/tailwind.config.ts
+deleted file mode 100644
+index 84d0297..0000000
+--- a/tailwind.config.ts
++++ /dev/null
+@@ -1,155 +0,0 @@
+-import type { Config } from 'tailwindcss'
+-
+-const config: Config = {
+-  content: [
+-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+-  ],
+-  theme: {
+-    extend: {
+-      colors: {
+-        // Brand colors (Figma primary palette)
+-        brand: {
+-          primary: '#205C50',      // verde oscuro principal
+-          secondary: '#173F38',    // verde más oscuro
+-          light: '#2d00b471',      // verde claro
+-          neutral: '#64736B',      // gris oscuro
+-          dark: '#173F38',         // darker variant
+-        },
+-        // Status colors
+-        status: {
+-          pending: '#bf2fd602',    // naranja - pendiente
+-          confirmed: '#2d00b471',  // verde - confirmada
+-          attended: '#81c80b0e',   // azul - atendida
+-          cancelled: '#69e3f888',  // rojo - cancelada
+-        },
+-        // Status backgrounds for badges
+-        'status-pending-bg': '#FEF3E2',
+-        'status-confirmed-bg': '#E9F0E8',
+-        'status-attended-bg': '#E8F4FD',
+-        'status-cancelled-bg': '#FAE8E5',
+-        // Semantic backgrounds
+-        bg: {
+-          default: '#FFFFFF',
+-          secondary: '#F7F5EF',
+-          tertiary: '#EEE8DC',
+-          success: '#E9F0E8',
+-          warning: '#FAF0DA',
+-          error: '#F9EBE7',
+-          info: '#EAF1F5',
+-          warm: '#F5EFE7',
+-        },
+-        // Text colors
+-        text: {
+-          primary: '#173F38',
+-          secondary: '#64736B',
+-          tertiary: '#A9C5B7',
+-          muted: '#C5D4C8',
+-        },
+-        // Borders
+-        border: {
+-          light: '#DDE4DC',
+-          default: '#C5D4C8',
+-          dark: '#A9C5B7',
+-          muted: '#E5E5E5',
+-        },
+-      },
+-      spacing: {
+-        // Custom spacing tokens from Figma
+-        'card': '24px',     // standard card padding
+-        'section': '40px',  // section padding
+-        'gap-lg': '24px',   // large gaps (24px)
+-        'gap-md': '14px',   // medium gaps (14px)
+-        'gap-sm': '8px',    // small gaps (8px)
+-        // Page padding/margins - full list for all breakpoints
+-        'page-h': '56px',   // py-14 (14 * 4px)
+-        'page-h-md': '96px', // py-24 (24 * 4px)
+-        'page-h-lg': '96px', // py-24 (24 * 4px)
+-        'page-h-xl': '112px', // py-28 (28 * 4px)
+-        'page-h-xxl': '80px', // py-20 (20 * 4px)
+-        'page-px': '24px',   // px-6
+-        'page-px-md': '48px', // px-12
+-        'page-px-lg': '80px', // px-20
+-        'page-px-xl': '64px', // px-16
+-        // Fine-grained spacing for components
+-        'xs': '4px',        // 1
+-        'sm': '8px',        // 2
+-        'md': '12px',       // 3
+-        'lg': '16px',       // 4
+-        'xl': '20px',       // 5
+-        'xxl': '24px',      // 6
+-        'xxxl': '28px',     // 7
+-        'huge': '32px',     // 8
+-        'huge-2': '36px',   // 9
+-      },
+-      borderRadius: {
+-        'hero': '24px',     // hero images, large containers
+-        'card': '14px',     // cards, panels
+-        'input': '8px',     // inputs, buttons, badges
+-        'full': '9999px',
+-      },
+-      fontSize: {
+-        'h1': ['52px', { lineHeight: '1.1em', letterSpacing: '-0.0385em', fontWeight: '600' }],
+-        'h2': ['32px', { lineHeight: '1.1em', letterSpacing: '-0.0313em', fontWeight: '600' }],
+-        'h3': ['24px', { lineHeight: '1.45em', fontWeight: '600' }],
+-        'h4': ['20px', { lineHeight: '1.45em', fontWeight: '600' }],
+-        'h5': ['18px', { lineHeight: '1.45em', fontWeight: '600' }],
+-        'label': ['14px', { lineHeight: '1.45em', fontWeight: '600' }],
+-        'body': ['15px', { lineHeight: '1.45em', fontWeight: '400' }],
+-        'caption': ['12px', { lineHeight: '1.45em', fontWeight: '600' }],
+-        'small': ['12px', { lineHeight: '1.45em', fontWeight: '400' }],
+-        'tiny': ['11px', { lineHeight: '1.45em', fontWeight: '400' }],
+-        // Extended for components using arbitrary sizes
+-        'xs': ['11px', { lineHeight: '1.45em' }],
+-        'sm': ['12px', { lineHeight: '1.45em' }],
+-        'base': ['14px', { lineHeight: '1.45em' }],
+-        'lg': ['16px', { lineHeight: '1.5em' }],
+-        'xl': ['18px', { lineHeight: '1.5em' }],
+-        '2xl': ['20px', { lineHeight: '1.5em' }],
+-        '3xl': ['24px', { lineHeight: '1.5em' }],
+-        '4xl': ['32px', { lineHeight: '1.2em' }],
+-        '5xl': ['36px', { lineHeight: '1.1em' }],
+-        '6xl': ['48px', { lineHeight: '1.1em' }],
+-      },
+-      fontFamily: {
+-        sans: ['DM Sans', 'system-ui', 'sans-serif'],
+-      },
+-      boxShadow: {
+-        'card': '0 1px 3px rgba(0, 0, 0, 0.1)',
+-        'card-hover': '0 4px 6px rgba(0, 0, 0, 0.1)',
+-        'panel': '0 12px 35px rgba(24, 55, 47, 0.07)',
+-      },
+-      height: {
+-        'card-image-sm': '300px',
+-        'card-image-md': '420px',
+-        'card-image-xl': '520px',
+-        'hero-contact': '300px',
+-        'btn': '40px',
+-        'header-desktop': '64px',
+-        'banner': '48px',
+-        'icon-sm': '20px',
+-        'icon': '24px',
+-      },
+-      width: {
+-        'hero-md': '620px',
+-        'hero-lg': '700px',
+-        'contact-md': '520px',
+-        'panel-md': '480px',
+-        'panel-lg': '640px',
+-        'sidebar': '256px',
+-        'sidebar-min': '200px',
+-        'brand-icon': '40px',
+-        'icon-sm': '20px',
+-        'icon': '24px',
+-      },
+-      maxWidth: {
+-        'content': '1200px',
+-        'container': '1280px',
+-        'modal-max': '90vh',
+-      },
+-    },
+-  },
+-  plugins: [],
+-}
+-export default config

@@ -32,6 +32,9 @@ yarn-error.log*
 .env.*.local
 !.env.example
 
+# credenciales que nunca se suben (aunque la carpeta esté sin trackear)
+apikey Resend/
+
 # vercel
 .vercel
 

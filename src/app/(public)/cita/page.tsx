@@ -29,7 +29,7 @@ export default async function CitaPage() {
       </div>
 
       {/* Aviso informativo */}
-      <Card className="bg-accent-blue-light border-none flex flex-row gap-3 items-start">
+      <Card className="bg-info border-none flex flex-row gap-3 items-start">
         <span className="text-20 leading-none shrink-0" aria-hidden="true">ℹ</span>
         <div className="flex flex-col gap-1">
           <p className="text-14 font-semibold text-text-main">

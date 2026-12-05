@@ -1,0 +1,17 @@
+# Configuración de despliegue en Netlify.
+#
+# El plugin de Next.js lo instala y configura la propia plataforma (runtime
+# automático); aquí sólo se declaran el build, la publicación y la carpeta de
+# funciones para que el despliegue manual sea reproducible sin tocar la UI.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 exige Node >= 20.9.0. Sin esto, una imagen con Node 18
+  # fallaría en el build sin un motivo evidente en la interfaz.
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"

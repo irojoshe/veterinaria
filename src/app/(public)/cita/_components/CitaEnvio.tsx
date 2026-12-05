@@ -59,8 +59,8 @@ export default function CitaEnvio({ register, errors, state, isPending }: Props)
       </Button>
 
       <p className="text-12 text-text-muted text-center">
-        Al enviarla recibirás un email de recepción. Tu cita solo estará
-        confirmada cuando la clínica te lo comunique.
+        Tu solicitud quedará registrada en la agenda de la clínica. Tu cita solo
+        estará confirmada cuando la clínica te lo comunique.
       </p>
     </div>
   )
