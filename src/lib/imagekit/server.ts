@@ -1,3 +1,5 @@
+import 'server-only'
+
 import ImageKit from 'imagekit'
 import type { SupabaseClient } from '@supabase/supabase-js'
 

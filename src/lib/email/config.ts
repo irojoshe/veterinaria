@@ -1,3 +1,5 @@
+import 'server-only'
+
 import { origenDelSitio } from '../site-url'
 
 /**
