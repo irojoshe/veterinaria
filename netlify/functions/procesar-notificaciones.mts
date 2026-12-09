@@ -68,11 +68,16 @@ export default async function procesar(_request: Request): Promise<Response> {
           motivos: resultadoConfig.motivos,
         }
 
-    // 2. Pendientes de todos los tipos, con lo que quede del presupuesto.
+    // 2. Pendientes de todos los tipos, con un corte ABSOLUTO único para
+    //    toda la corrida (C4): el mismo reloj gana recordatorios y envíos.
     const restante = PRESUPUESTO_MS - (Date.now() - inicio)
     const notificaciones =
       restante > 0
-        ? await procesarNotificaciones({ supabase, limite: LIMITE_FILAS, limiteMs: restante })
+        ? await procesarNotificaciones({
+            supabase,
+            limite: LIMITE_FILAS,
+            fechaLimite: inicio + PRESUPUESTO_MS,
+          })
         : bloqueadoPorPresupuesto()
 
     const ok = notificaciones.modo !== 'bloqueado'
@@ -100,6 +105,7 @@ function bloqueadoPorPresupuesto(): InformeProceso {
   return {
     modo: 'bloqueado',
     pendientes: 0,
+    agotadas: 0,
     procesadas: 0,
     enviadas: 0,
     reintentos: 0,

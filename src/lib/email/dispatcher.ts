@@ -2,7 +2,7 @@ import type { SupabaseClient } from '../supabase/node'
 import { leerConfigEmail } from './config'
 import type { NotificacionFila } from './contract'
 import { enviarLote } from './envio'
-import { listarPendientes } from './reservas'
+import { cerrarAgotadas, listarAgotadas, listarPendientes } from './reservas'
 import { simularLote } from './simulacion'
 
 export interface BorradorInfo {
@@ -16,6 +16,8 @@ export interface InformeProceso {
   /** `simulacion` = sólo lectura; `envio` = escribe; `bloqueado` = config inválida. */
   modo: 'simulacion' | 'envio' | 'bloqueado'
   pendientes: number
+  /** Filas pendientes con `intentos` al máximo; en modo envío pasan a `error`. */
+  agotadas: number
   procesadas: number
   enviadas: number
   reintentos: number
@@ -27,8 +29,12 @@ export interface InformeProceso {
 export interface OpcionesProceso {
   supabase: SupabaseClient
   limite?: number
-  /** Presupuesto de la corrida en ms; por defecto deja margen bajo el corte de 30 s de Netlify. */
-  limiteMs?: number
+  /**
+   * Corte ABSOLUTO de la corrida en epoch ms (C4): un solo reloj, calculado
+   * por el llamador, en vez de un presupuesto relativo por llamada. Por
+   * defecto, 22 s desde ahora.
+   */
+  fechaLimite?: number
   ahora?: Date
 }
 
@@ -39,18 +45,24 @@ function mensajeDe(error: unknown): string {
 /**
  * Procesa el lote de notificaciones pendientes.
  *
- * Orden garantizado: la configuración se valida ANTES de reclamar (una
- * configuración mala nunca consume un intento), y en simulación no hay un
- * solo UPDATE. El informe distingue lo enviado, lo que se reintentará, lo
- * que falló y lo que se bloqueó.
+ * Orden garantizado: la configuración se valida ANTES de cualquier consulta
+ * a Supabase (C8) — una configuración mala no toca la base ni consume un
+ * intento — y en simulación no hay un solo UPDATE. El informe distingue lo
+ * enviado, lo que se reintentará, lo que falló, lo agotado y lo bloqueado.
  */
 export async function procesarNotificaciones(
   opciones: OpcionesProceso,
 ): Promise<InformeProceso> {
-  const { supabase, limite = 8, limiteMs = 22_000, ahora = new Date() } = opciones
+  const {
+    supabase,
+    limite = 8,
+    fechaLimite = Date.now() + 22_000,
+    ahora = new Date(),
+  } = opciones
   const informe: InformeProceso = {
     modo: 'simulacion',
     pendientes: 0,
+    agotadas: 0,
     procesadas: 0,
     enviadas: 0,
     reintentos: 0,
@@ -59,32 +71,53 @@ export async function procesarNotificaciones(
     motivos: [],
   }
 
+  // C8: validar ANTES de consultar. Si la config está rota, 0 queries.
   const resultadoConfig = leerConfigEmail()
-  const maxIntentos = resultadoConfig.config.maxIntentos
-  const desdeIso = resultadoConfig.config.desdeIso
+  if (!resultadoConfig.ok) {
+    informe.modo = 'bloqueado'
+    informe.motivos.push(...resultadoConfig.motivos)
+    return informe
+  }
+  const config = resultadoConfig.config
 
   let pendientes: NotificacionFila[]
+  let agotadas: NotificacionFila[]
   try {
-    pendientes = await listarPendientes(supabase, ahora, limite, maxIntentos, desdeIso)
+    pendientes = await listarPendientes(supabase, ahora, limite, config.maxIntentos, config.desdeIso)
+    agotadas = await listarAgotadas(supabase, ahora, limite, config.maxIntentos, config.desdeIso)
   } catch (error) {
     informe.modo = 'bloqueado'
     informe.motivos.push(mensajeDe(error))
     return informe
   }
   informe.pendientes = pendientes.length
+  informe.agotadas = agotadas.length
 
-  if (!resultadoConfig.ok) {
-    informe.modo = 'bloqueado'
-    informe.motivos.push(...resultadoConfig.motivos)
-    return informe
-  }
-
-  if (!resultadoConfig.config.habilitado) {
+  if (!config.habilitado) {
+    // C9: los secretos faltantes se reportan como avisos, sin bloquear.
+    if (resultadoConfig.avisos.length > 0) informe.motivos.push(...resultadoConfig.avisos)
+    if (agotadas.length > 0) {
+      informe.motivos.push(
+        `${agotadas.length} notificaciones con intentos agotadas: pasarán a "error" en modo envío.`,
+      )
+    }
     await simularLote(supabase, pendientes, informe)
     return informe
   }
 
   informe.modo = 'envio'
-  await enviarLote(supabase, resultadoConfig.config, pendientes, ahora, informe, limiteMs)
+  if (agotadas.length > 0) {
+    try {
+      const cerradas = await cerrarAgotadas(
+        supabase,
+        agotadas.map((fila) => fila.id),
+        'INTENTOS_AGOTADOS',
+      )
+      informe.motivos.push(`${cerradas} notificaciones agotadas cerradas a "error".`)
+    } catch (error) {
+      informe.motivos.push(mensajeDe(error))
+    }
+  }
+  await enviarLote(supabase, config, pendientes, ahora, informe, fechaLimite)
   return informe
 }

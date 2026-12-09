@@ -1,17 +1,20 @@
 import type { BorradorCorreo, CitaCorreo } from '../contract'
-import { cuando, cuandoPropuesto, nombreMascota, nombrePersona, referencia, servicioDe } from './comunes'
+import { cuando, cuandoPropuesto, nombreMascota, nombrePersona, referencia, servicioDe, urlDelSitio } from './comunes'
 import { renderizar } from './base'
 
 /** Correo al cliente cuando la clínica confirma la cita. */
 export function plantillaConfirmacion(cita: CitaCorreo): BorradorCorreo {
   const { fecha, hora } = cuando(cita)
   const ref = referencia(cita)
+  const contacto = urlDelSitio('/contacto')
 
   return renderizar({
+    tipo: 'confirmacion',
     asunto: `Cita confirmada · ${ref}`,
-    titulo: `Hola ${nombrePersona(cita)},`,
+    saludo: `Hola ${nombrePersona(cita)},`,
+    titulo: 'Tu cita está confirmada.',
     parrafos: [
-      `La cita de ${nombreMascota(cita)} está confirmada. Te esperamos.`,
+      `La cita de ${nombreMascota(cita)} está confirmada. Te esperamos el ${fecha} a las ${hora}.`,
       'Si no puedes ir, avísanos con antelación para ofrecer el hueco a otra persona.',
     ],
     datos: [
@@ -21,12 +24,14 @@ export function plantillaConfirmacion(cita: CitaCorreo): BorradorCorreo {
       ['Fecha', fecha],
       ['Hora', hora],
     ],
+    ...(contacto ? { cta: { etiqueta: 'Contactar con la clínica', url: contacto } } : {}),
   })
 }
 
 /**
  * Correo al cliente con la propuesta de reprogramar y el enlace para
- * aceptarla. El enlace se construye en el worker, nunca en la RPC.
+ * revisarla. El token firmado se conserva exactamente como lo genera el
+ * worker: no se reconstruye ni se altera.
  */
 export function plantillaModificacion(cita: CitaCorreo, enlace: string): BorradorCorreo {
   const actual = cuando(cita)
@@ -34,8 +39,10 @@ export function plantillaModificacion(cita: CitaCorreo, enlace: string): Borrado
   const ref = referencia(cita)
 
   return renderizar({
+    tipo: 'modificacion',
     asunto: `Propuesta de nueva hora · ${ref}`,
-    titulo: `Hola ${nombrePersona(cita)},`,
+    saludo: `Hola ${nombrePersona(cita)},`,
+    titulo: 'Tenemos una propuesta para tu cita.',
     parrafos: [
       `Queremos mover la cita de ${nombreMascota(cita)} a otro horario. Confírmalo tú con un clic.`,
       'Hasta que no lo aceptes, la cita sigue en su horario actual.',
@@ -46,7 +53,7 @@ export function plantillaModificacion(cita: CitaCorreo, enlace: string): Borrado
       ['Nueva propuesta', propuesta ? `${propuesta.fecha} · ${propuesta.hora}` : '—'],
       ['Servicio', servicioDe(cita)],
     ],
-    cta: { etiqueta: 'Aceptar esta propuesta', url: enlace },
+    cta: { etiqueta: 'Revisar propuesta', url: enlace },
     nota: 'Este enlace es personal y caduca cuando la propuesta cambia. No lo compartas.',
   })
 }
@@ -56,10 +63,13 @@ export function plantillaCancelacion(cita: CitaCorreo): BorradorCorreo {
   const { fecha, hora } = cuando(cita)
   const ref = referencia(cita)
   const motivo = cita.motivo_cancelacion?.trim()
+  const nueva = urlDelSitio('/cita')
 
   return renderizar({
+    tipo: 'cancelacion',
     asunto: `Cita cancelada · ${ref}`,
-    titulo: `Hola ${nombrePersona(cita)},`,
+    saludo: `Hola ${nombrePersona(cita)},`,
+    titulo: 'Tu cita ha sido cancelada.',
     parrafos: [
       `Hemos cancelado la cita de ${nombreMascota(cita)} del ${fecha} a las ${hora}.`,
       motivo
@@ -73,5 +83,6 @@ export function plantillaCancelacion(cita: CitaCorreo): BorradorCorreo {
       ['Fecha cancelada', fecha],
       ['Hora cancelada', hora],
     ],
+    ...(nueva ? { cta: { etiqueta: 'Solicitar otra cita', url: nueva } } : {}),
   })
 }

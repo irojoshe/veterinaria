@@ -8,11 +8,13 @@ export function plantillaSolicitudRecibida(cita: CitaCorreo): BorradorCorreo {
   const ref = referencia(cita)
 
   return renderizar({
+    tipo: 'solicitud_recibida',
     asunto: `Solicitud de cita recibida · ${ref}`,
-    titulo: `Hola ${nombrePersona(cita)},`,
+    saludo: `Hola ${nombrePersona(cita)},`,
+    titulo: 'Hemos recibido tu solicitud.',
     parrafos: [
-      `Hemos recibido tu solicitud para ${nombreMascota(cita)}.`,
-      'Ahora la revisamos y te confirmamos el horario por correo. Todavía no está confirmada.',
+      `Hemos recibido tu solicitud para ${nombreMascota(cita)}. Ahora la revisamos y te confirmamos el horario por correo.`,
+      'Todavía no es una reserva confirmada.',
     ],
     datos: [
       ['Referencia', ref],

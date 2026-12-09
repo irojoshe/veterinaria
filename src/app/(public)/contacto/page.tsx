@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getNegocio } from '@/lib/services/negocio'
+import ContactoCards from '../_components/ContactoCards'
 
 export const metadata: Metadata = {
   title: 'Contacto y ubicación',
@@ -29,30 +30,8 @@ export default async function ContactoPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
-        {/* Datos de contacto */}
-        <dl className="flex flex-col gap-4">
-          <Dato label="Clínica" value={negocio.nombre} />
-          <Dato label="Dirección" value={negocio.direccion} />
-          <Dato label="Horario" value={negocio.horario} />
-          <Dato
-            label="Teléfono"
-            value={negocio.telefono}
-            href={`tel:${negocio.telefono.replace(/\s/g, '')}`}
-          />
-          <Dato
-            label="Email"
-            value={negocio.email}
-            href={`mailto:${negocio.email}`}
-          />
-          {negocio.whatsapp && (
-            <Dato
-              label="WhatsApp"
-              value={negocio.whatsapp}
-              href={`https://wa.me/${negocio.whatsapp.replace(/\D/g, '')}`}
-              external
-            />
-          )}
-        </dl>
+        {/* Datos de contacto en dos tarjetas */}
+        <ContactoCards negocio={negocio} />
 
         {/* Mapa */}
         <div className="w-full flex flex-col gap-3">
@@ -75,39 +54,6 @@ export default async function ContactoPage() {
           </a>
         </div>
       </div>
-    </div>
-  )
-}
-
-function Dato({
-  label,
-  value,
-  href,
-  external,
-}: {
-  label: string
-  value: string
-  href?: string
-  external?: boolean
-}) {
-  return (
-    <div className="grid grid-cols-2 gap-5">
-      <dt className="text-13 text-text-secondary">{label}</dt>
-      <dd className="text-13 font-semibold text-text-main">
-        {href ? (
-          <a
-            href={href}
-            {...(external
-              ? { target: '_blank', rel: 'noopener noreferrer' }
-              : {})}
-            className="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-sm"
-          >
-            {value}
-          </a>
-        ) : (
-          value
-        )}
-      </dd>
     </div>
   )
 }

@@ -2,7 +2,7 @@ import type { CorreoPreparado, CitaCorreo, NotificacionFila, ResultadoLectura } 
 import { construirEnlaceAceptacion } from './enlace'
 import { leerPayload, type PayloadNotificacion } from './payloads'
 import { emailValido } from './reservas'
-import { renderizarNotificacion } from './templates'
+import { renderizarNotificacion, type ExtrasRenderizado } from './templates'
 
 /** Rellena desde `payload` lo que la fila `citas` trae vacío. */
 function conRespaldo(cita: CitaCorreo, payload: PayloadNotificacion): CitaCorreo {
@@ -51,10 +51,17 @@ export function prepararCorreo(
   }
 
   const datos = conRespaldo(cita, payload.valor)
-  const extras =
-    fila.tipo === 'modificacion'
-      ? { enlaceAceptacion: construirEnlaceAceptacion(datos) ?? undefined }
-      : {}
+  const extras: ExtrasRenderizado = {}
+  if (fila.tipo === 'modificacion') {
+    // C9: el código del resultado se propaga tal cual — `CONFIG_INCOMPLETA`
+    // (secreto/SITE_URL ausentes) no debe confundirse con una propuesta
+    // inexistente (`PROPUESTA_NO_DISPONIBLE`).
+    const enlace = construirEnlaceAceptacion(datos)
+    if (!enlace.ok) {
+      return { ok: false, codigo: enlace.codigo, mensaje: enlace.mensaje }
+    }
+    extras.enlaceAceptacion = enlace.url
+  }
 
   const render = renderizarNotificacion(fila.tipo, datos, extras)
   if (!render.ok) return render
