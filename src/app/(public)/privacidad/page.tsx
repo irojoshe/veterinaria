@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getNegocio } from '@/lib/services/negocio'
+import ContactoCards from '../_components/ContactoCards'
 
 export const metadata: Metadata = {
   title: 'Aviso de privacidad',
@@ -113,6 +114,16 @@ export default async function PrivacidadPage() {
             web funcione y no se usan para seguir tu navegación.
           </p>
         </Section>
+      </div>
+
+      {/* Contacto */}
+      <div className="flex flex-col gap-6 max-w-3xl">
+        <h2 className="text-h2 font-semibold text-text-heading">Contacto</h2>
+        <p className="text-16 text-text-secondary leading-relaxed">
+          Para ejercer tus derechos o cualquier consulta sobre tus datos,
+          escríbenos o llámanos:
+        </p>
+        <ContactoCards negocio={negocio} />
       </div>
     </div>
   )
