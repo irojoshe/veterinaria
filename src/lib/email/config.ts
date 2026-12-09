@@ -8,7 +8,8 @@ import { origenDelSitio } from '../site-url'
  * Regla dura: si `EMAIL_SEND_ENABLED` no es exactamente `true` el modo es
  * simulación — se lee y se renderiza, no se reclama ni se escribe nada. Si
  * está activo y falta cualquier requerimiento, se aborta ANTES de tocar
- * `notificaciones`: ningún fallo de configuración consume un intento.
+ * `notificaciones`: ningún fallo de configuración consume un intento. En
+ * simulación los mismos problemas se reportan como `avisos` sin bloquear.
  *
  * `EMAIL_SEND_AFTER` es el punto de activación: sin una fecha válida no se
  * envía nada, para que el correo histórico de noviembre nunca salga solo.
@@ -16,6 +17,8 @@ import { origenDelSitio } from '../site-url'
 
 export interface ConfigEmail {
   habilitado: boolean
+  /** Proveedor seleccionado; sólo `resend` está en el registro. */
+  proveedor: string
   reenviarApiKey: string
   from: string
   /** `EMAIL_REPLY_TO` opcional; `null` si falta o no es una dirección válida. */
@@ -33,7 +36,7 @@ export interface ConfigEmail {
 }
 
 export type ResultadoConfig =
-  | { ok: true; config: ConfigEmail }
+  | { ok: true; config: ConfigEmail; avisos: string[] }
   | { ok: false; config: ConfigEmail; motivos: string[] }
 
 const EMAIL_REGEX = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/
@@ -97,10 +100,11 @@ function direccionValida(valor: string | undefined): string | null {
 export function leerConfigEmail(): ResultadoConfig {
   const habilitado = process.env.EMAIL_SEND_ENABLED?.trim() === 'true'
   const desde = normalizarDesde(process.env.EMAIL_SEND_AFTER)
-  const proveedor = process.env.EMAIL_PROVIDER?.trim().toLowerCase() ?? ''
+  const proveedorCrudo = process.env.EMAIL_PROVIDER?.trim().toLowerCase() ?? ''
 
   const config: ConfigEmail = {
     habilitado,
+    proveedor: proveedorCrudo || 'resend',
     reenviarApiKey: process.env.RESEND_API_KEY?.trim() ?? '',
     from: process.env.EMAIL_FROM?.trim() ?? '',
     replyTo: direccionValida(process.env.EMAIL_REPLY_TO),
@@ -112,11 +116,11 @@ export function leerConfigEmail(): ResultadoConfig {
     retrasoBaseMs: enteroEnviron('EMAIL_RETRASO_MS', '300000', 60_000, 3_600_000),
   }
 
-  if (!habilitado) return { ok: true, config }
-
+  // Los motivos se calculan SIEMPRE: en modo simulación se reportan como
+  // `avisos` (visibles sin bloquear), en modo envío bloquean la corrida.
   const motivos: string[] = []
-  if (proveedor && proveedor !== 'resend') {
-    motivos.push(`EMAIL_PROVIDER="${proveedor}" no está soportado: sólo se integra resend.`)
+  if (proveedorCrudo && proveedorCrudo !== 'resend') {
+    motivos.push(`EMAIL_PROVIDER="${proveedorCrudo}" no está soportado: sólo se integra resend.`)
   }
   if (!config.reenviarApiKey) motivos.push('Falta RESEND_API_KEY.')
   if (!direccionValida(config.from)) motivos.push('EMAIL_FROM no es una dirección válida.')
@@ -140,6 +144,10 @@ export function leerConfigEmail(): ResultadoConfig {
 
   // El `config` se devuelve también en el fallo: así `EMAIL_SEND_AFTER`
   // sigue filtrando aunque el resto de la configuración esté incompleta.
-  if (motivos.length > 0) return { ok: false, config, motivos }
-  return { ok: true, config }
+  if (habilitado) {
+    return motivos.length > 0
+      ? { ok: false, config, motivos }
+      : { ok: true, config, avisos: [] }
+  }
+  return { ok: true, config, avisos: motivos }
 }

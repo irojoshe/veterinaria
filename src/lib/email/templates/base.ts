@@ -1,13 +1,15 @@
+import { createElement as h } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import type { BorradorCorreo } from '../contract'
-
-/**
- * Renderizado de los seis correos. HTML plano con estilos en línea: nada de
- * recursos externos, que los clientes de correo bloquean. El texto plano es
- * la versión de referencia; el HTML sólo la amplía.
- */
+import { LayoutEmail } from './layout'
+import { BotonCta, TablaDatos } from './piezas'
 
 export interface EsquemaCorreo {
+  /** Tipo de notificación: fija el badge de identificación visual. */
+  tipo: string
   asunto: string
+  /** Saludo personalizado cuando el destinatario lo permite (spec §3.7). */
+  saludo?: string
   titulo: string
   parrafos: string[]
   datos?: [string, string][]
@@ -15,64 +17,61 @@ export interface EsquemaCorreo {
   nota?: string
 }
 
-export function escaparHtml(valor: string): string {
-  return valor
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
-}
-
-function filasHtml(datos: [string, string][]): string {
-  const items = datos
-    .map(
-      ([etiqueta, valor]) =>
-        `<tr><td style="padding:6px 0;color:#6b7280;font-size:14px;">${escaparHtml(etiqueta)}</td>` +
-        `<td style="padding:6px 0;color:#111827;font-size:14px;font-weight:600;text-align:right;">${escaparHtml(valor)}</td></tr>`,
-    )
-    .join('')
-
-  return `<table role="presentation" style="width:100%;border-collapse:collapse;margin:16px 0;">${items}</table>`
-}
-
-function botonHtml(cta: { etiqueta: string; url: string }): string {
-  return (
-    `<p style="margin:24px 0;"><a href="${escaparHtml(cta.url)}" ` +
-    `style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;` +
-    `padding:12px 20px;border-radius:8px;font-weight:600;font-size:15px;">${escaparHtml(cta.etiqueta)}</a></p>`
-  )
-}
-
-export function renderizar(esquema: EsquemaCorreo): BorradorCorreo {
-  const parrafosTexto = esquema.parrafos.join('\n\n')
-
-  const datosTexto = (esquema.datos ?? [])
+function textoPlano(esquema: EsquemaCorreo): string {
+  const partes: string[] = []
+  if (esquema.saludo) partes.push(esquema.saludo)
+  partes.push(esquema.titulo, esquema.parrafos.join('\n\n'))
+  const datos = (esquema.datos ?? [])
+    .filter(([, valor]) => valor.trim() !== '' && valor.trim() !== '—')
     .map(([etiqueta, valor]) => `${etiqueta}: ${valor}`)
     .join('\n')
-
-  const partes = [esquema.titulo, parrafosTexto]
-  if (datosTexto) partes.push(datosTexto)
+  if (datos) partes.push(datos)
   if (esquema.cta) partes.push(`${esquema.cta.etiqueta}: ${esquema.cta.url}`)
   if (esquema.nota) partes.push(esquema.nota)
   partes.push('— Huella')
+  return partes.join('\n\n')
+}
 
-  const htmlParrafos = esquema.parrafos
-    .map((p) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#374151;">${escaparHtml(p)}</p>`)
-    .join('')
-
-  const html = [
-    '<div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:520px;margin:0 auto;padding:24px;">',
-    `<h1 style="font-size:22px;margin:0 0 16px;color:#111827;">${escaparHtml(esquema.titulo)}</h1>`,
-    htmlParrafos,
-    esquema.datos?.length ? filasHtml(esquema.datos) : '',
-    esquema.cta ? botonHtml(esquema.cta) : '',
-    esquema.nota
-      ? `<p style="margin:16px 0 0;font-size:13px;color:#6b7280;">${escaparHtml(esquema.nota)}</p>`
-      : '',
-    '<p style="margin:24px 0 0;font-size:13px;color:#6b7280;">— Huella</p>',
-    '</div>',
-  ].join('')
-
-  return { asunto: esquema.asunto, texto: partes.join('\n\n'), html }
+/**
+ * HTML + texto plano con React Email como única capa de presentación.
+ * Síncrono con `renderToStaticMarkup`: los componentes son estáticos y no
+ * suspenden, así no se altera el pipeline preparar/dispatcher ni las
+ * pruebas. Tipografía exacta de la spec §2 (saludo/título 28-34-700,
+ * cuerpo 16-24, nota 13-20).
+ */
+export function renderizar(esquema: EsquemaCorreo): BorradorCorreo {
+  const preheader = (esquema.parrafos[0] ?? esquema.titulo).slice(0, 140)
+  const html =
+    '<!DOCTYPE html>' +
+    renderToStaticMarkup(
+      h(
+        LayoutEmail,
+        { tipo: esquema.tipo, preheader },
+        esquema.saludo
+          ? h(
+              'p',
+              { style: { margin: '0 0 4px', fontSize: 28, lineHeight: '34px', fontWeight: 700, color: '#243f39' } },
+              esquema.saludo,
+            )
+          : null,
+        h(
+          'h1',
+          { style: { margin: '0 0 14px', fontSize: 28, lineHeight: '34px', fontWeight: 700, color: '#243f39' } },
+          esquema.titulo,
+        ),
+        ...esquema.parrafos.map((parrafo, i) =>
+          h(
+            'p',
+            { key: i, style: { margin: '0 0 12px', fontSize: 16, lineHeight: '24px', color: '#243f39' } },
+            parrafo,
+          ),
+        ),
+        esquema.datos?.length ? h(TablaDatos, { datos: esquema.datos }) : null,
+        esquema.cta ? h(BotonCta, { etiqueta: esquema.cta.etiqueta, url: esquema.cta.url }) : null,
+        esquema.nota
+          ? h('p', { style: { margin: '16px 0 0', fontSize: 13, lineHeight: '20px', color: '#64736b' } }, esquema.nota)
+          : null,
+      ),
+    )
+  return { asunto: esquema.asunto, texto: textoPlano(esquema), html }
 }

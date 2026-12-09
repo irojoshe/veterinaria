@@ -34,3 +34,13 @@ export function cuandoPropuesto(cita: CitaCorreo): { fecha: string; hora: string
 export function nombrePersona(cita: CitaCorreo): string {
   return cita.propietario_nombre.trim().split(' ')[0] || 'Hola'
 }
+
+/**
+ * URL absoluta a una ruta que YA existe en el sitio. Sin `SITE_URL`
+ * devuelve `null` y el CTA se omite: nunca se inventan enlaces.
+ */
+export function urlDelSitio(ruta: string): string | null {
+  const base = (process.env.SITE_URL ?? '').trim().replace(/\/+$/, '')
+  if (!base) return null
+  return `${base}${ruta}`
+}

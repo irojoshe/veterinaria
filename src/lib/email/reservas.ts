@@ -58,6 +58,65 @@ export async function listarPendientes(
 }
 
 /**
+ * Filas `pendiente` cuyo `intentos` ya llegó al máximo (C2): `listarPendientes`
+ * las excluye con `.lt('intentos', …)`, así que sin este listado quedarían
+ * invisibles para siempre, sin pasar nunca a `error`.
+ */
+export async function listarAgotadas(
+  supabase: SupabaseClient,
+  ahora: Date,
+  limite: number,
+  maxIntentos: number,
+  desdeIso: string | null,
+): Promise<NotificacionFila[]> {
+  let consulta = supabase
+    .from('notificaciones')
+    .select(COLUMNAS)
+    .eq('estado', 'pendiente')
+    .gte('intentos', maxIntentos)
+    .or(condicionClaim(ahora))
+    .order('created_at', { ascending: true })
+    .limit(limite)
+
+  if (desdeIso) consulta = consulta.gte('created_at', desdeIso)
+
+  const { data, error } = await consulta
+
+  if (error) {
+    throw new Error(`No se pudieron leer las notificaciones agotadas: ${error.message}`)
+  }
+
+  return (data ?? []) as NotificacionFila[]
+}
+
+/**
+ * Cierra a `error` las filas agotadas que sigan `pendiente`. Se llama SÓLO
+ * en modo envío: en simulación no se escribe nada y el informe sólo las
+ * reporta. El `.eq('estado', …)` evita pisar una fila que cambió entre el
+ * listado y el cierre.
+ */
+export async function cerrarAgotadas(
+  supabase: SupabaseClient,
+  ids: string[],
+  motivo: string,
+): Promise<number> {
+  if (ids.length === 0) return 0
+
+  const { data, error } = await supabase
+    .from('notificaciones')
+    .update({ estado: 'error', error: motivo, claim_until: null })
+    .in('id', ids)
+    .eq('estado', 'pendiente')
+    .select('id')
+
+  if (error) {
+    throw new Error(`No se pudieron cerrar las notificaciones agotadas: ${error.message}`)
+  }
+
+  return (data ?? []).length
+}
+
+/**
  * Reclama una fila. Devuelve `null` si otro worker se la llevó: en ese caso
  * no se hace ningún envío para esta.
  */
