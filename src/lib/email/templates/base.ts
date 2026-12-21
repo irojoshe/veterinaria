@@ -1,8 +1,19 @@
 import { createElement as h } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
+import { createRequire } from 'node:module'
 import type { BorradorCorreo } from '../contract'
 import { LayoutEmail } from './layout'
 import { BotonCta, TablaDatos } from './piezas'
+
+/**
+ * `react-dom/server` está prohibido como import estático en la capa RSC de
+ * Next (los route handlers viven ahí): el compilador lo rechaza en build.
+ * Se carga en tiempo de ejecución con `createRequire`, fuera del grafo de
+ * imports, para conservar el render SÍNCRONO sin tocar el pipeline
+ * preparar/dispatcher ni las pruebas. `process.cwd()` es la raíz del
+ * proyecto en dev, build, Vercel, Netlify y `npm test`.
+ */
+const obligar = createRequire(`${process.cwd()}/package.json`)
+const { renderToStaticMarkup } = obligar('react-dom/server') as typeof import('react-dom/server')
 
 export interface EsquemaCorreo {
   /** Tipo de notificación: fija el badge de identificación visual. */

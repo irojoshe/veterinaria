@@ -148,3 +148,11 @@ export function formatCitaTime(value: string): string {
 export function getCitaReference(id: string): string {
   return id.slice(0, 8).toUpperCase()
 }
+
+/**
+ * Account-level admin preferences persisted in the `admins` table.
+ * `pwa_admin_habilitada` gates offering the admin PWA install UI.
+ */
+export interface AdminPreferencias {
+  pwa_admin_habilitada: boolean
+}
