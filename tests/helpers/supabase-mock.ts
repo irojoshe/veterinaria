@@ -92,7 +92,14 @@ export function crearSupabaseMock(opciones: OpcionesMock = {}): SupabaseMock {
 
     // SELECT sobre `notificaciones`: `listarAgotadas` filtra por `intentos`.
     const esAgotadas = pasos.some((p) => p.metodo === 'gte' && p.args[0] === 'intentos')
-    return { data: esAgotadas ? (opciones.agotadas ?? []) : (opciones.pendientes ?? []), error: null }
+    const base = esAgotadas ? (opciones.agotadas ?? []) : (opciones.pendientes ?? [])
+    // Modo evento: respeta `.in('id', …)` como haría PostgREST.
+    const filtroIds = pasos.find((p) => p.metodo === 'in' && p.args[0] === 'id')
+    if (filtroIds) {
+      const ids = filtroIds.args[1] as string[]
+      return { data: base.filter((fila) => ids.includes(fila.id)), error: null }
+    }
+    return { data: base, error: null }
   }
 
   class Consulta {

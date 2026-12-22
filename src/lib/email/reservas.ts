@@ -34,7 +34,9 @@ export async function listarPendientes(
   limite: number,
   maxIntentos: number,
   desdeIso: string | null,
+  ids?: string[],
 ): Promise<NotificacionFila[]> {
+  if (ids !== undefined && ids.length === 0) return []
   let consulta = supabase
     .from('notificaciones')
     .select(COLUMNAS)
@@ -43,6 +45,9 @@ export async function listarPendientes(
     .or(condicionClaim(ahora))
     .order('created_at', { ascending: true })
     .limit(limite)
+
+  // Modo evento (Edge Function): sólo estos ids; `undefined` = sin filtro.
+  if (ids) consulta = consulta.in('id', ids)
 
   // EMAIL_SEND_AFTER: nada creado antes de la fecha de activación se lista,
   // se reclama ni se reenvía. Los registros históricos quedan intactos.
@@ -68,7 +73,9 @@ export async function listarAgotadas(
   limite: number,
   maxIntentos: number,
   desdeIso: string | null,
+  ids?: string[],
 ): Promise<NotificacionFila[]> {
+  if (ids !== undefined && ids.length === 0) return []
   let consulta = supabase
     .from('notificaciones')
     .select(COLUMNAS)
@@ -78,6 +85,7 @@ export async function listarAgotadas(
     .order('created_at', { ascending: true })
     .limit(limite)
 
+  if (ids) consulta = consulta.in('id', ids)
   if (desdeIso) consulta = consulta.gte('created_at', desdeIso)
 
   const { data, error } = await consulta

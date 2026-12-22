@@ -112,7 +112,7 @@ export function leerConfigEmail(): ResultadoConfig {
     zonaHoraria: zonaHorariaValida(process.env.BUSINESS_TIME_ZONE),
     desdeIso: desde.iso,
     desdeCrudo: process.env.EMAIL_SEND_AFTER?.trim() || null,
-    maxIntentos: enteroEnviron('EMAIL_MAX_INTENTOS', '5', 1, 10),
+    maxIntentos: enteroEnviron('EMAIL_MAX_INTENTOS', '3', 1, 3),
     retrasoBaseMs: enteroEnviron('EMAIL_RETRASO_MS', '300000', 60_000, 3_600_000),
   }
 

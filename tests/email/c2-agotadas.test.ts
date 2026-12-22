@@ -11,11 +11,11 @@ afterEach(restaurarEntorno)
 describe('C2 — notificaciones con intentos agotados', () => {
   it('listarAgotadas filtra pendiente con intentos >= máximo', async () => {
     const mock = crearSupabaseMock({ agotadas: [] })
-    await listarAgotadas(mock.client, new Date(), 8, 5, null)
+    await listarAgotadas(mock.client, new Date(), 8, 3, null)
 
     const pasos = mock.registros[0].pasos
     assert.ok(pasos.some((p) => p.metodo === 'eq' && p.args[0] === 'estado' && p.args[1] === 'pendiente'))
-    assert.ok(pasos.some((p) => p.metodo === 'gte' && p.args[0] === 'intentos' && p.args[1] === 5))
+    assert.ok(pasos.some((p) => p.metodo === 'gte' && p.args[0] === 'intentos' && p.args[1] === 3))
     assert.ok(!pasos.some((p) => p.metodo === 'lt' && p.args[0] === 'intentos'))
   })
 
@@ -53,8 +53,8 @@ describe('C2 — notificaciones con intentos agotados', () => {
   it('simulación: reporta las agotadas sin escribir nada', async () => {
     entornoSimulacion()
     const agotadas = [
-      filaNotificacion({ id: 'a1', intentos: 5 }),
-      filaNotificacion({ id: 'a2', intentos: 5 }),
+      filaNotificacion({ id: 'a1', intentos: 3 }),
+      filaNotificacion({ id: 'a2', intentos: 3 }),
     ]
     const mock = crearSupabaseMock({
       pendientes: [filaNotificacion()],
@@ -75,7 +75,7 @@ describe('C2 — notificaciones con intentos agotados', () => {
     entornoEnvio()
     const mock = crearSupabaseMock({
       pendientes: [],
-      agotadas: [filaNotificacion({ id: 'a1', intentos: 5 })],
+      agotadas: [filaNotificacion({ id: 'a1', intentos: 3 })],
       cita: citaFilaCruda(),
     })
 

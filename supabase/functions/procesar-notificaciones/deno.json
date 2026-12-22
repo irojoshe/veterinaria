@@ -1,0 +1,5 @@
+{
+  "imports": {
+    "server-only": "./server-only-stub.ts"
+  }
+}
