@@ -1,6 +1,6 @@
 import {
   IconDashboard, IconCalendar, IconStethoscope, IconPaw,
-  IconUsers, IconStore, IconMail, IconCheckCircle,
+  IconUsers, IconStore, IconMail, IconCheckCircle, IconSettings,
 } from './AdminIcons'
 
 export const NAV_ITEMS = [
@@ -12,4 +12,5 @@ export const NAV_ITEMS = [
   { href: '/admin/negocio',        label: 'Información del negocio', icon: <IconStore /> },
   { href: '/admin/notificaciones', label: 'Notificaciones',          icon: <IconMail /> },
   { href: '/admin/operacion',      label: 'Estados de operación',    icon: <IconCheckCircle /> },
+  { href: '/admin/ajustes',        label: 'Ajustes',                 icon: <IconSettings /> },
 ]

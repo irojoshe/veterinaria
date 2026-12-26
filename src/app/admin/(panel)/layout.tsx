@@ -10,6 +10,13 @@ export const metadata: Metadata = {
     default: 'Administración · Huella Vet',
   },
   robots: { index: false, follow: false },
+  // PWA administrativa: el manifest se enlaza SÓLO desde el panel autenticado.
+  manifest: '/huellavet-admin.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: 'Huella Vet',
+    statusBarStyle: 'default',
+  },
 }
 
 // El panel lee la sesión con cookies: siempre se renderiza en servidor.

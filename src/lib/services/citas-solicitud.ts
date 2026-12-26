@@ -1,4 +1,5 @@
-import { createSupabaseAdminClient } from '@/lib/supabase/server'
+import { createSupabaseAdminClient } from '../supabase/server'
+import { enviarAvisoNuevaSolicitud } from '../push/aviso'
 
 export interface NuevaSolicitudCita {
   submissionKey: string
@@ -91,6 +92,11 @@ export async function crearSolicitudCita(
     const respuesta = (data ?? null) as RespuestaRpc | null
 
     if (respuesta?.cita_id) {
+      // Push best-effort: await no-lanzante. La función ya no propaga
+      // errores y este await evita que la ejecución se congele al
+      // terminar la respuesta en serverless. Un fallo de Push jamás
+      // rompe el alta de la cita.
+      await enviarAvisoNuevaSolicitud(respuesta.cita_id)
       return { status: 'creada', citaId: respuesta.cita_id }
     }
 
