@@ -1,6 +1,6 @@
-import { firmarAceptacion } from '../auth/aceptacion-token'
-import { origenDelSitio } from '../site-url'
-import type { CitaCorreo } from './contract'
+import { firmarAceptacion } from '../auth/aceptacion-token.ts'
+import { origenDelSitio } from '../site-url.ts'
+import type { CitaCorreo } from './contract.ts'
 
 /**
  * Resultado de la construcción del enlace (C9): distingue un problema de

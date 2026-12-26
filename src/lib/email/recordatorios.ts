@@ -1,10 +1,10 @@
-import type { SupabaseClient } from '../supabase/node'
-import type { ConfigEmail } from './config'
+import type { SupabaseClient } from '../supabase/node.ts'
+import type { ConfigEmail } from './config.ts'
 import {
   COLUMNAS_CITA_RECORDATORIO,
   instante,
   ventanaDiaSiguiente,
-} from './ventana'
+} from './ventana.ts'
 
 /**
  * Generación de los recordatorios de las citas de MAÑANA (día siguiente en

@@ -1,5 +1,5 @@
 import { Resend } from 'resend'
-import type { CorreoPreparado, ProveedorCorreo, ResultadoEnvio } from '../contract'
+import type { CorreoPreparado, ProveedorCorreo, ResultadoEnvio } from '../contract.ts'
 
 /**
  * Adaptador Resend. Único punto donde se importa el SDK.

@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import AdminSidebar from '@/components/layout/AdminSidebar'
 import AdminTopbar from '@/components/layout/AdminTopbar'
 import { getSession } from '@/lib/auth/session'
+import VerificarZona from './zona-horaria/verificar-zona'
 
 export const metadata: Metadata = {
   title: {
@@ -35,6 +36,9 @@ export default async function AdminLayout({
 
   return (
     <div className="flex h-screen overflow-hidden bg-background">
+      {/* Comprobación de zona horaria: monta una vez por entrada al panel. */}
+      <VerificarZona />
+
       <AdminSidebar />
 
       {/* Área de trabajo */}

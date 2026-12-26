@@ -1,6 +1,6 @@
-import type { BorradorCorreo, CitaCorreo } from '../contract'
-import { cuando, nombreMascota, nombrePersona, referencia, servicioDe, urlDelSitio } from './comunes'
-import { renderizar } from './base'
+import type { BorradorCorreo, CitaCorreo } from '../contract.ts'
+import { cuando, nombreMascota, nombrePersona, referencia, servicioDe, urlDelSitio } from './comunes.ts'
+import { renderizar } from './base.ts'
 
 /** Correo al cliente recordándole la cita del día siguiente. */
 export function plantillaRecordatorio(cita: CitaCorreo): BorradorCorreo {

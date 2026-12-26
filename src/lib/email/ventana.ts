@@ -1,4 +1,4 @@
-import type { ConfigEmail } from './config'
+import type { ConfigEmail } from './config.ts'
 
 /**
  * Ventana de los recordatorios: el día siguiente en la zona horaria del

@@ -1,5 +1,5 @@
-import type { SupabaseClient } from '../supabase/node'
-import { CITA_COLUMNAS_CORREO, type CitaCorreo } from './contract'
+import type { SupabaseClient } from '../supabase/node.ts'
+import { CITA_COLUMNAS_CORREO, type CitaCorreo } from './contract.ts'
 
 /**
  * Lectura de una `citas` por id, con las columnas exactas que necesita el

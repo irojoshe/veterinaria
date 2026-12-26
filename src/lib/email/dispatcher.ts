@@ -1,9 +1,9 @@
-import type { SupabaseClient } from '../supabase/node'
-import { leerConfigEmail } from './config'
-import type { NotificacionFila } from './contract'
-import { enviarLote } from './envio'
-import { cerrarAgotadas, listarAgotadas, listarPendientes } from './reservas'
-import { simularLote } from './simulacion'
+import type { SupabaseClient } from '../supabase/node.ts'
+import { leerConfigEmail } from './config.ts'
+import type { NotificacionFila } from './contract.ts'
+import { enviarLote } from './envio.ts'
+import { cerrarAgotadas, listarAgotadas, listarPendientes } from './reservas.ts'
+import { simularLote } from './simulacion.ts'
 
 export interface BorradorInfo {
   id: string
@@ -36,6 +36,11 @@ export interface OpcionesProceso {
    */
   fechaLimite?: number
   ahora?: Date
+  /**
+   * Modo evento (Edge Function): sólo estas notificaciones se listan y
+   * procesan; `[]` no consulta nada. `undefined` = sin filtro (Netlify/Vercel).
+   */
+  soloIds?: string[]
 }
 
 function mensajeDe(error: unknown): string {
@@ -58,6 +63,7 @@ export async function procesarNotificaciones(
     limite = 8,
     fechaLimite = Date.now() + 22_000,
     ahora = new Date(),
+    soloIds,
   } = opciones
   const informe: InformeProceso = {
     modo: 'simulacion',
@@ -83,8 +89,8 @@ export async function procesarNotificaciones(
   let pendientes: NotificacionFila[]
   let agotadas: NotificacionFila[]
   try {
-    pendientes = await listarPendientes(supabase, ahora, limite, config.maxIntentos, config.desdeIso)
-    agotadas = await listarAgotadas(supabase, ahora, limite, config.maxIntentos, config.desdeIso)
+    pendientes = await listarPendientes(supabase, ahora, limite, config.maxIntentos, config.desdeIso, soloIds)
+    agotadas = await listarAgotadas(supabase, ahora, limite, config.maxIntentos, config.desdeIso, soloIds)
   } catch (error) {
     informe.modo = 'bloqueado'
     informe.motivos.push(mensajeDe(error))
