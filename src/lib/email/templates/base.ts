@@ -1,19 +1,17 @@
 import { createElement as h } from 'react'
-import { createRequire } from 'node:module'
-import type { BorradorCorreo } from '../contract'
-import { LayoutEmail } from './layout'
-import { BotonCta, TablaDatos } from './piezas'
+import type { BorradorCorreo } from '../contract.ts'
+import { LayoutEmail } from './layout.ts'
+import { BotonCta, TablaDatos } from './piezas.ts'
+import { obtenerRenderizador } from '../render-engine.ts'
 
 /**
- * `react-dom/server` está prohibido como import estático en la capa RSC de
- * Next (los route handlers viven ahí): el compilador lo rechaza en build.
- * Se carga en tiempo de ejecución con `createRequire`, fuera del grafo de
- * imports, para conservar el render SÍNCRONO sin tocar el pipeline
- * preparar/dispatcher ni las pruebas. `process.cwd()` es la raíz del
- * proyecto en dev, build, Vercel, Netlify y `npm test`.
+ * `renderToStaticMarkup` se obtiene de `render-engine.ts`: Next prohíbe el
+ * import estático de `react-dom/server` en el grafo de route handlers
+ * (Turbopack falla el build) y Edge Runtime no lo resuelve con
+ * `createRequire` (sin `node_modules` en disco → `Cannot find module
+ * 'react-dom/server'`, `Require stack: /package.json`). El entrypoint Edge
+ * lo registra al cargar; Node/Next/tests lo resuelven perezosamente.
  */
-const obligar = createRequire(`${process.cwd()}/package.json`)
-const { renderToStaticMarkup } = obligar('react-dom/server') as typeof import('react-dom/server')
 
 export interface EsquemaCorreo {
   /** Tipo de notificación: fija el badge de identificación visual. */
@@ -51,6 +49,7 @@ function textoPlano(esquema: EsquemaCorreo): string {
  * cuerpo 16-24, nota 13-20).
  */
 export function renderizar(esquema: EsquemaCorreo): BorradorCorreo {
+  const renderToStaticMarkup = obtenerRenderizador()
   const preheader = (esquema.parrafos[0] ?? esquema.titulo).slice(0, 140)
   const html =
     '<!DOCTYPE html>' +

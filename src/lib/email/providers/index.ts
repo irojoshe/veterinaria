@@ -1,6 +1,6 @@
-import type { ConfigEmail } from '../config'
-import type { ProveedorCorreo } from '../contract'
-import { crearProveedorResend } from './resend'
+import type { ConfigEmail } from '../config.ts'
+import type { ProveedorCorreo } from '../contract.ts'
+import { crearProveedorResend } from './resend.ts'
 
 /**
  * Registro de proveedores (C3): única puerta de entrada para crear uno.
@@ -25,4 +25,4 @@ export function crearProveedor(config: ConfigEmail): ProveedorCorreo {
   return crear(config)
 }
 
-export { crearProveedorResend } from './resend'
+export { crearProveedorResend } from './resend.ts'

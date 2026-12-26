@@ -1,6 +1,6 @@
-import type { BorradorCorreo, CitaCorreo } from '../contract'
-import { cuando, nombreMascota, nombrePersona, referencia, servicioDe } from './comunes'
-import { renderizar } from './base'
+import type { BorradorCorreo, CitaCorreo } from '../contract.ts'
+import { cuando, nombreMascota, nombrePersona, referencia, servicioDe } from './comunes.ts'
+import { renderizar } from './base.ts'
 
 /** Correo al cliente cuando la clínica recibe su solicitud. */
 export function plantillaSolicitudRecibida(cita: CitaCorreo): BorradorCorreo {

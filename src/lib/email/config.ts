@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { origenDelSitio } from '../site-url'
+import { origenDelSitio } from '../site-url.ts'
 
 /**
  * Configuración del envío, leída SOLO de variables de entorno.

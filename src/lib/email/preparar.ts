@@ -1,8 +1,8 @@
-import type { CorreoPreparado, CitaCorreo, NotificacionFila, ResultadoLectura } from './contract'
-import { construirEnlaceAceptacion } from './enlace'
-import { leerPayload, type PayloadNotificacion } from './payloads'
-import { emailValido } from './reservas'
-import { renderizarNotificacion, type ExtrasRenderizado } from './templates'
+import type { CorreoPreparado, CitaCorreo, NotificacionFila, ResultadoLectura } from './contract.ts'
+import { construirEnlaceAceptacion } from './enlace.ts'
+import { leerPayload, type PayloadNotificacion } from './payloads.ts'
+import { emailValido } from './reservas.ts'
+import { renderizarNotificacion, type ExtrasRenderizado } from './templates/index.ts'
 
 /** Rellena desde `payload` lo que la fila `citas` trae vacío. */
 function conRespaldo(cita: CitaCorreo, payload: PayloadNotificacion): CitaCorreo {

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { ResultadoLectura } from './contract'
+import type { ResultadoLectura } from './contract.ts'
 
 /**
  * Validación Zod del campo `payload` de `notificaciones`.

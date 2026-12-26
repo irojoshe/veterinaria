@@ -1,15 +1,23 @@
 import proc from 'node:process'
-import { createSupabaseNodeClient } from '../../../src/lib/supabase/node'
-import { leerConfigEmail } from '../../../src/lib/email/config'
-import { procesarNotificaciones, type InformeProceso } from '../../../src/lib/email/dispatcher'
-import { generarRecordatorios, type InformeRecordatorios } from '../../../src/lib/email/recordatorios'
-import { LIMITE_FILAS, PRESUPUESTO_MS } from '../../../src/lib/email/worker'
-import { verificarDespertar } from './hmac'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { createSupabaseNodeClient } from '../../../src/lib/supabase/node.ts'
+import { leerConfigEmail } from '../../../src/lib/email/config.ts'
+import { procesarNotificaciones, type InformeProceso } from '../../../src/lib/email/dispatcher.ts'
+import { generarRecordatorios, type InformeRecordatorios } from '../../../src/lib/email/recordatorios.ts'
+import { LIMITE_FILAS, PRESUPUESTO_MS } from '../../../src/lib/email/worker.ts'
+import { registrarRenderizador } from '../../../src/lib/email/render-engine.ts'
+import { verificarDespertar } from './hmac.ts'
 
 // El grafo de email lee process.env; Deno no siempre expone `process` como
 // global. El import de node:process lo garantiza antes del primer handler.
 const entorno = globalThis as { process?: typeof proc }
 if (!entorno.process) entorno.process = proc
+
+// React Email renderiza con `renderToStaticMarkup`: este entrypoint (fuera
+// del grafo de Next) lo importa como ESM — resuelto por el import map de
+// deno.json — y lo registra para que `base.ts` no necesite `createRequire`
+// (imposible en Edge: sin `node_modules` en disco).
+registrarRenderizador(renderToStaticMarkup)
 
 const MODOS = ['evento', 'recuperacion', 'recordatorios'] as const
 

@@ -1,8 +1,8 @@
-import type { BorradorCorreo, CitaCorreo, ResultadoLectura } from '../contract'
-import { plantillaAvisoAdmin } from './aviso'
-import { plantillaCancelacion, plantillaConfirmacion, plantillaModificacion } from './estado'
-import { plantillaRecordatorio } from './recordatorio'
-import { plantillaSolicitudRecibida } from './solicitud'
+import type { BorradorCorreo, CitaCorreo, ResultadoLectura } from '../contract.ts'
+import { plantillaAvisoAdmin } from './aviso.ts'
+import { plantillaCancelacion, plantillaConfirmacion, plantillaModificacion } from './estado.ts'
+import { plantillaRecordatorio } from './recordatorio.ts'
+import { plantillaSolicitudRecibida } from './solicitud.ts'
 
 export interface ExtrasRenderizado {
   /** Obligatorio para `modificacion`: lo construye el dispatcher. */

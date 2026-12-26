@@ -1,9 +1,9 @@
-import type { SupabaseClient } from '../supabase/node'
-import { leerConfigEmail } from './config'
-import type { NotificacionFila } from './contract'
-import { enviarLote } from './envio'
-import { cerrarAgotadas, listarAgotadas, listarPendientes } from './reservas'
-import { simularLote } from './simulacion'
+import type { SupabaseClient } from '../supabase/node.ts'
+import { leerConfigEmail } from './config.ts'
+import type { NotificacionFila } from './contract.ts'
+import { enviarLote } from './envio.ts'
+import { cerrarAgotadas, listarAgotadas, listarPendientes } from './reservas.ts'
+import { simularLote } from './simulacion.ts'
 
 export interface BorradorInfo {
   id: string

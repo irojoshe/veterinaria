@@ -1,5 +1,5 @@
-import { formatCitaDate, formatCitaTime, getCitaReference } from '../../types'
-import type { CitaCorreo } from '../contract'
+import { formatCitaDate, formatCitaTime, getCitaReference } from '../../types/index.ts'
+import type { CitaCorreo } from '../contract.ts'
 
 /**
  * Datos comunes de todos los correos. Se leen de la fila `citas`, no de

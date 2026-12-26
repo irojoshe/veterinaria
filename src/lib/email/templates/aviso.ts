@@ -1,6 +1,6 @@
-import type { BorradorCorreo, CitaCorreo } from '../contract'
-import { cuando, nombreMascota, referencia, servicioDe, urlDelSitio } from './comunes'
-import { renderizar } from './base'
+import type { BorradorCorreo, CitaCorreo } from '../contract.ts'
+import { cuando, nombreMascota, referencia, servicioDe, urlDelSitio } from './comunes.ts'
+import { renderizar } from './base.ts'
 
 /** Correo interno a la clínica con una solicitud nueva (sin saludo personal). */
 export function plantillaAvisoAdmin(cita: CitaCorreo): BorradorCorreo {

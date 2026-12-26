@@ -1,6 +1,6 @@
 import { createElement as h } from 'react'
 import { Button, Section } from '@react-email/components'
-import { MARCA } from './layout'
+import { MARCA } from './layout.ts'
 
 /**
  * Piezas de contenido de los correos: tarjeta de datos de la cita y

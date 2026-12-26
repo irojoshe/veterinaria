@@ -1,8 +1,8 @@
-import type { SupabaseClient } from '../supabase/node'
-import type { NotificacionFila } from './contract'
-import type { InformeProceso } from './dispatcher'
-import { cargarCita } from './lectura'
-import { prepararCorreo } from './preparar'
+import type { SupabaseClient } from '../supabase/node.ts'
+import type { NotificacionFila } from './contract.ts'
+import type { InformeProceso } from './dispatcher.ts'
+import { cargarCita } from './lectura.ts'
+import { prepararCorreo } from './preparar.ts'
 
 /**
  * Modo simulación: se leen las filas pendientes y se renderizan los

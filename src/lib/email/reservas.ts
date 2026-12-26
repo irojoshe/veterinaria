@@ -1,5 +1,5 @@
-import type { SupabaseClient } from '../supabase/node'
-import type { NotificacionFila, ResultadoEnvio } from './contract'
+import type { SupabaseClient } from '../supabase/node.ts'
+import type { NotificacionFila, ResultadoEnvio } from './contract.ts'
 
 /**
  * Reserva y cierre de filas de `notificaciones`.

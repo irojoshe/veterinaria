@@ -1,7 +1,7 @@
-import { leerConfigEmail } from './config'
-import { procesarNotificaciones, type InformeProceso } from './dispatcher'
-import { generarRecordatorios, type InformeRecordatorios } from './recordatorios'
-import { createSupabaseNodeClient, type SupabaseClient } from '../supabase/node'
+import { leerConfigEmail } from './config.ts'
+import { procesarNotificaciones, type InformeProceso } from './dispatcher.ts'
+import { generarRecordatorios, type InformeRecordatorios } from './recordatorios.ts'
+import { createSupabaseNodeClient, type SupabaseClient } from '../supabase/node.ts'
 
 /** Techo de la corrida completa (por debajo del corte de 30 s de Netlify). */
 export const PRESUPUESTO_MS = 26_000
