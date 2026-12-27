@@ -8,11 +8,15 @@ import {
 
 /**
  * Generación de los recordatorios de las citas de MAÑANA (día siguiente en
- * la zona horaria del negocio).
+ * la zona horaria del negocio, tomada de `admins.zona_horaria`).
  *
  * Sólo para citas `confirmada`. El evento es idempotente por
  * `event_key = cita:<uuid>:recordatorio`, que tiene `ON CONFLICT DO NOTHING`
  * en la base, así que un segundo worker no duplica nada.
+ *
+ * Zona horaria (T4 fase 3): una sola query a `admins`, fila más
+ * recientemente verificada (`zona_horaria_verificada_at DESC NULLS LAST`).
+ * Sin zona verificada la corrida se omite: no se inventa ninguna.
  */
 
 export interface InformeRecordatorios {
@@ -34,11 +38,28 @@ export async function generarRecordatorios(
     motivos: [],
   }
 
-  const ventana = ventanaDiaSiguiente(ahora, config)
+  // Una sola query: la zona del administrador más recientemente verificado
+  // (con dos administradores, la última verificada manda).
+  const { data: admin, error: errorAdmin } = await supabase
+    .from('admins')
+    .select('zona_horaria')
+    .order('zona_horaria_verificada_at', { ascending: false, nullsFirst: false })
+    .limit(1)
+    .maybeSingle()
+
+  if (errorAdmin) {
+    informe.modo = 'omitido'
+    informe.motivos.push(
+      `No se pudo leer la zona horaria del administrador: ${errorAdmin.message}`,
+    )
+    return informe
+  }
+
+  const ventana = ventanaDiaSiguiente(ahora, admin?.zona_horaria ?? null)
   if (!ventana) {
     informe.modo = 'omitido'
     informe.motivos.push(
-      'Falta BUSINESS_TIME_ZONE: no se calcula la ventana del día siguiente.',
+      'Sin zona horaria verificada del administrador: no se calcula la ventana del día siguiente.',
     )
     return informe
   }
