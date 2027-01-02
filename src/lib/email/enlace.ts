@@ -16,7 +16,8 @@ export type ResultadoEnlace =
  *
  * Es el gemelo node-safe de `src/lib/services/citas-enlace.ts`: aquí no se
  * importa `@/lib/supabase/server` ni `@/lib/services/citas`, porque ambos
- * arrastran `next/headers` y no pueden entrar en Netlify Functions.
+ * arrastran `next/headers` y no pueden entrar en los handlers fuera de Next
+ * (route de Vercel y Edge Function).
  */
 export function construirEnlaceAceptacion(cita: CitaCorreo): ResultadoEnlace {
   if (cita.estado !== 'reprogramada') {

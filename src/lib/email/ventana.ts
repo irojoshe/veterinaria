@@ -1,12 +1,11 @@
-import type { ConfigEmail } from './config.ts'
-
 /**
  * Ventana de los recordatorios: el día siguiente en la zona horaria del
- * negocio.
+ * negocio, tomada de `admins.zona_horaria` (ver T4 de la fase 3).
  *
- * Se calcula con `Intl` sobre `BUSINESS_TIME_ZONE` y no con la zona del
- * servidor: Netlify ejecuta en UTC y usar la hora del host desplazaría el
- * recordatorio a la medianoche equivocada. Tampoco se asume `Europe/Madrid`.
+ * Se calcula con `Intl` sobre la zona indicada y no con la zona del
+ * servidor: los cron se ejecutan en UTC y usar la hora del host desplazaría
+ * el recordatorio a la medianoche equivocada. Tampoco se asume
+ * `Europe/Madrid`.
  *
  * La ventana es el calendario de mañana, de 00:00 a 00:00 del día
  * siguiente (semiabierta): una cita de hoy NO recorde "mañana", sólo las
@@ -58,10 +57,15 @@ function sumarDias(fecha: string, dias: number): string {
   return `${resultado.getUTCFullYear()}-${pad(resultado.getUTCMonth() + 1)}-${pad(resultado.getUTCDate())}`
 }
 
-export function ventanaDiaSiguiente(ahora: Date, config: ConfigEmail): VentanaRecordatorio | null {
-  if (!config.zonaHoraria) return null
+/**
+ * `zona`: `admins.zona_horaria` del administrador más recientemente
+ * verificado. `null` ⇒ `null`: sin zona verificada no se calcula la
+ * ventana (no se inventa ninguna).
+ */
+export function ventanaDiaSiguiente(ahora: Date, zona: string | null): VentanaRecordatorio | null {
+  if (!zona) return null
 
-  const hoy = enZona(ahora, config.zonaHoraria).fecha
+  const hoy = enZona(ahora, zona).fecha
   return {
     desde: { fecha: sumarDias(hoy, 1), hora: '00:00' },
     hasta: { fecha: sumarDias(hoy, 2), hora: '00:00' },

@@ -20,7 +20,6 @@
   },
   "include": [
     "src/lib/email/**/*.ts",
-    "netlify/functions/**/*.mts",
     "supabase/functions/**/*.ts",
     "tests/**/*.ts",
     "tests/**/*.d.ts"

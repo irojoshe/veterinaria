@@ -1,8 +1,8 @@
 # Arquitectura — Push de nueva solicitud de cita
 
 Estado: Fases 4–5 completadas en código. `PUSH_SEND_ENABLED=false`
-(simulación). Sin envíos reales, sin deploy; Netlify sigue activo hasta
-autorización independiente de corte.
+(simulación). Sin envíos reales, sin deploy; la integración local de Netlify
+fue retirada del repo el 01/01/2027 (`docs/retirada-netlify.md`).
 
 ## Flujo
 

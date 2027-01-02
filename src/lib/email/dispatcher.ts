@@ -38,7 +38,7 @@ export interface OpcionesProceso {
   ahora?: Date
   /**
    * Modo evento (Edge Function): sólo estas notificaciones se listan y
-   * procesan; `[]` no consulta nada. `undefined` = sin filtro (Netlify/Vercel).
+   * procesan; `[]` no consulta nada. `undefined` = sin filtro (Vercel/Edge).
    */
   soloIds?: string[]
 }
