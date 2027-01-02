@@ -1,17 +1,18 @@
 # Migración de notificaciones a Vercel — Fase 2, Parte A
 
-Estado: implementado y verificado en feature branch, **sin desplegar**.
-Netlify sigue activo y emitiendo el mismo trabajo (`*/5`); no se retira hasta
-una fase posterior con aprobación explícita.
+Estado: implementado y verificado. **01/01/2027 — la integración local de
+Netlify fue retirada del repositorio** (ver `docs/retirada-netlify.md`): el
+ejecutor `*/5` ya no existe en el código; ejecuta Supabase (pg_cron/Edge) y
+Vercel (`*/15`).
 
 ## Qué cambia
 
-El cron de notificaciones de citas pasa a tener **dos ejecutores con el mismo
-código**:
+El cron de notificaciones de citas pasó a tener **dos ejecutores con el mismo
+código** (histórico):
 
 | Ejecutor | Programación | Estado |
 | --- | --- | --- |
-| `netlify/functions/procesar-notificaciones.mts` | `*/5 * * * *` (Netlify) | Activo, respaldo |
+| `netlify/functions/procesar-notificaciones.mts` | `*/5 * * * *` (Netlify) | Retirado del repo (01/01/2027) |
 | `GET /api/cron/notificaciones` (App Router) | `*/15 * * * *` (Vercel Schedules) | Implementado, se activa al desplegar |
 
 Ambos llaman a `src/lib/email/worker.ts`, que contiene la orquestación
@@ -83,6 +84,12 @@ Todas **sin valores en el repo**; en local ya están en `.env.local`:
 
 ## Procedimiento de desactivación del procesador Netlify
 
+> **01/01/2027 — HISTÓRICO:** la limpieza local se ejecutó en Fase 5
+> (`docs/retirada-netlify.md`): código, `netlify.toml`, script de escaneo y
+> dependencia `@netlify/functions` retirados del repo. Lo que sigue es el
+> plan original tal como se concibió; la verificación remota de publicaciones
+> antiguas no se pudo completar (cuenta de Netlify inaccesible).
+
 **NO EJECUTAR todavía.** Requiere autorización explícita después de validar
 Vercel en producción (Fase 5, condición del usuario: Netlify activo hasta
 completar la validación de la migración).
@@ -108,8 +115,8 @@ Orden recomendado:
 
 ## Validación de migración (criterios Fase 5 §5)
 
-Comportamiento conservado por `src/lib/email/worker.ts` (mismo código en
-Netlify y Vercel):
+Comportamiento conservado por `src/lib/email/worker.ts` (histórico: mismo
+código en Netlify y Vercel; hoy Vercel y Supabase):
 
 | Criterio | Evidencia |
 | --- | --- |

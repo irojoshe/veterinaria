@@ -3,8 +3,9 @@
  * negocio, tomada de `admins.zona_horaria` (ver T4 de la fase 3).
  *
  * Se calcula con `Intl` sobre la zona indicada y no con la zona del
- * servidor: Netlify ejecuta en UTC y usar la hora del host desplazaría el
- * recordatorio a la medianoche equivocada. Tampoco se asume `Europe/Madrid`.
+ * servidor: los cron se ejecutan en UTC y usar la hora del host desplazaría
+ * el recordatorio a la medianoche equivocada. Tampoco se asume
+ * `Europe/Madrid`.
  *
  * La ventana es el calendario de mañana, de 00:00 a 00:00 del día
  * siguiente (semiabierta): una cita de hoy NO recorde "mañana", sólo las

@@ -33,7 +33,7 @@ describe('Clave de servicio: HUELLAVET_SERVICE_ROLE_KEY (prefijo SUPABASE_ reser
     assert.equal(claveExpuesta(cliente), 'clave-nueva')
   })
 
-  it('mantiene SUPABASE_SERVICE_ROLE_KEY como respaldo (Netlify y local)', () => {
+  it('mantiene SUPABASE_SERVICE_ROLE_KEY como respaldo (entorno local)', () => {
     process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://proyecto.supabase.co'
     delete process.env.HUELLAVET_SERVICE_ROLE_KEY
     process.env.SUPABASE_SERVICE_ROLE_KEY = 'clave-antigua'

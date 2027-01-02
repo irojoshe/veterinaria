@@ -6,8 +6,8 @@ export const maxDuration = 60
 /**
  * Endpoint del cron de Vercel Schedules (path target). Se autentica con
  * `Authorization: Bearer ${CRON_SECRET}`: sólo Vercel (con el secreto del
- * dashboard) puede invocarlo. Ejecuta el mismo worker que el handler de
- * Netlify, que sigue activo hasta la fase de corte.
+ * dashboard) puede invocarlo. Ejecuta el worker compartido — el mismo flujo
+ * que reutiliza la Edge Function de Supabase.
  */
 export async function GET(request: Request): Promise<Response> {
   const secreto = process.env.CRON_SECRET

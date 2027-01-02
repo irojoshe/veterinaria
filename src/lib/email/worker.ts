@@ -3,7 +3,7 @@ import { procesarNotificaciones, type InformeProceso } from './dispatcher.ts'
 import { generarRecordatorios, type InformeRecordatorios } from './recordatorios.ts'
 import { createSupabaseNodeClient, type SupabaseClient } from '../supabase/node.ts'
 
-/** Techo de la corrida completa (por debajo del corte de 30 s de Netlify). */
+/** Techo de la corrida completa; deja margen dentro de la ventana del cron. */
 export const PRESUPUESTO_MS = 26_000
 
 /** Filas por corrida; el presupuesto de tiempo manda si llega antes. */
@@ -17,10 +17,10 @@ export interface InformeWorker {
 }
 
 /**
- * Orquestador del worker de notificaciones, compartido por el handler de
- * Netlify (`netlify/functions/procesar-notificaciones.mts`) y la route de
- * Vercel (`/api/cron/notificaciones`): ambos cron ejecutan exactamente
- * este mismo flujo.
+ * Orquestador del worker de notificaciones: lo ejecuta la route de
+ * Vercel (`/api/cron/notificaciones`), y la Edge Function de Supabase
+ * (`supabase/functions/procesar-notificaciones`) reutiliza los mismos
+ * módulos para el mismo flujo.
  *
  * Orden dentro de una misma ejecución:
  *   1. genera los recordatorios de MAÑANA (día siguiente en la zona del
